@@ -1,0 +1,2143 @@
+{
+  "hazards": [
+    "Heatwave",
+    "ExtremeWind",
+    "WindGust",
+    "HeavyRainfall",
+    "Flooding",
+    "Humidity",
+    "DewPoint",
+    "DustStorm",
+    "SolarRadiation",
+    "Drought",
+    "SoilMoisture"
+  ],
+  "components": {
+    "cool_cereals": {
+      "overall": {
+        "Heatwave": 80,
+        "ExtremeWind": 40,
+        "WindGust": 45,
+        "HeavyRainfall": 65,
+        "Flooding": 55,
+        "Humidity": 55,
+        "DewPoint": 35,
+        "DustStorm": 35,
+        "SolarRadiation": 25,
+        "Drought": 85,
+        "SoilMoisture": 85
+      },
+      "profiles": {
+        "default": {
+          "land_preparation": {
+            "label": "Land Preparation",
+            "susceptibility": {
+              "Heatwave": 15,
+              "ExtremeWind": 5,
+              "WindGust": 5,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 30,
+              "SolarRadiation": 10,
+              "Drought": 35,
+              "SoilMoisture": 80
+            }
+          },
+          "sowing_and_germination": {
+            "label": "Sowing & Germination",
+            "susceptibility": {
+              "Heatwave": 30,
+              "ExtremeWind": 10,
+              "WindGust": 10,
+              "HeavyRainfall": 70,
+              "Flooding": 65,
+              "Humidity": 25,
+              "DewPoint": 10,
+              "DustStorm": 50,
+              "SolarRadiation": 10,
+              "Drought": 65,
+              "SoilMoisture": 85
+            }
+          },
+          "seedling_tillering": {
+            "label": "Seedling/Tillering",
+            "susceptibility": {
+              "Heatwave": 30,
+              "ExtremeWind": 15,
+              "WindGust": 20,
+              "HeavyRainfall": 60,
+              "Flooding": 70,
+              "Humidity": 30,
+              "DewPoint": 15,
+              "DustStorm": 50,
+              "SolarRadiation": 10,
+              "Drought": 60,
+              "SoilMoisture": 75
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 25,
+              "WindGust": 30,
+              "HeavyRainfall": 45,
+              "Flooding": 55,
+              "Humidity": 35,
+              "DewPoint": 20,
+              "DustStorm": 30,
+              "SolarRadiation": 15,
+              "Drought": 65,
+              "SoilMoisture": 75
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 35,
+              "WindGust": 40,
+              "HeavyRainfall": 70,
+              "Flooding": 60,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 35,
+              "SolarRadiation": 25,
+              "Drought": 85,
+              "SoilMoisture": 80
+            }
+          },
+          "grain_filling": {
+            "label": "Grain Filling",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 55,
+              "WindGust": 65,
+              "HeavyRainfall": 55,
+              "Flooding": 60,
+              "Humidity": 50,
+              "DewPoint": 30,
+              "DustStorm": 30,
+              "SolarRadiation": 25,
+              "Drought": 90,
+              "SoilMoisture": 85
+            }
+          },
+          "maturity": {
+            "label": "Maturity",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 60,
+              "WindGust": 70,
+              "HeavyRainfall": 65,
+              "Flooding": 55,
+              "Humidity": 40,
+              "DewPoint": 30,
+              "DustStorm": 30,
+              "SolarRadiation": 10,
+              "Drought": 35,
+              "SoilMoisture": 40
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 30,
+              "ExtremeWind": 40,
+              "WindGust": 50,
+              "HeavyRainfall": 85,
+              "Flooding": 80,
+              "Humidity": 45,
+              "DewPoint": 30,
+              "DustStorm": 60,
+              "SolarRadiation": 10,
+              "Drought": 15,
+              "SoilMoisture": 50
+            }
+          }
+        }
+      }
+    },
+    "warm_cereals": {
+      "overall": {
+        "Heatwave": 75,
+        "ExtremeWind": 60,
+        "WindGust": 70,
+        "HeavyRainfall": 60,
+        "Flooding": 65,
+        "Humidity": 45,
+        "DewPoint": 30,
+        "DustStorm": 40,
+        "SolarRadiation": 25,
+        "Drought": 85,
+        "SoilMoisture": 80
+      },
+      "profiles": {
+        "default": {
+          "land_preparation": {
+            "label": "Land Preparation",
+            "susceptibility": {
+              "Heatwave": 20,
+              "ExtremeWind": 5,
+              "WindGust": 5,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 35,
+              "SoilMoisture": 80
+            }
+          },
+          "sowing_and_germination": {
+            "label": "Sowing & Germination",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 10,
+              "WindGust": 10,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 25,
+              "DewPoint": 10,
+              "DustStorm": 50,
+              "SolarRadiation": 10,
+              "Drought": 70,
+              "SoilMoisture": 85
+            }
+          },
+          "seedling_establishment": {
+            "label": "Seedling Establishment",
+            "susceptibility": {
+              "Heatwave": 55,
+              "ExtremeWind": 20,
+              "WindGust": 25,
+              "HeavyRainfall": 65,
+              "Flooding": 75,
+              "Humidity": 30,
+              "DewPoint": 15,
+              "DustStorm": 55,
+              "SolarRadiation": 15,
+              "Drought": 70,
+              "SoilMoisture": 80
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 50,
+              "WindGust": 60,
+              "HeavyRainfall": 55,
+              "Flooding": 65,
+              "Humidity": 40,
+              "DewPoint": 20,
+              "DustStorm": 40,
+              "SolarRadiation": 15,
+              "Drought": 70,
+              "SoilMoisture": 75
+            }
+          },
+          "tasseling_flowering": {
+            "label": "Tasseling/Flowering",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 55,
+              "WindGust": 60,
+              "HeavyRainfall": 60,
+              "Flooding": 65,
+              "Humidity": 55,
+              "DewPoint": 35,
+              "DustStorm": 45,
+              "SolarRadiation": 25,
+              "Drought": 90,
+              "SoilMoisture": 85
+            }
+          },
+          "pollination": {
+            "label": "Pollination",
+            "susceptibility": {
+              "Heatwave": 95,
+              "ExtremeWind": 40,
+              "WindGust": 45,
+              "HeavyRainfall": 70,
+              "Flooding": 60,
+              "Humidity": 65,
+              "DewPoint": 40,
+              "DustStorm": 50,
+              "SolarRadiation": 20,
+              "Drought": 90,
+              "SoilMoisture": 85
+            }
+          },
+          "grain_filling": {
+            "label": "Grain Filling",
+            "susceptibility": {
+              "Heatwave": 80,
+              "ExtremeWind": 55,
+              "WindGust": 60,
+              "HeavyRainfall": 50,
+              "Flooding": 55,
+              "Humidity": 50,
+              "DewPoint": 30,
+              "DustStorm": 30,
+              "SolarRadiation": 20,
+              "Drought": 85,
+              "SoilMoisture": 80
+            }
+          },
+          "maturity": {
+            "label": "Maturity",
+            "susceptibility": {
+              "Heatwave": 35,
+              "ExtremeWind": 55,
+              "WindGust": 65,
+              "HeavyRainfall": 60,
+              "Flooding": 50,
+              "Humidity": 45,
+              "DewPoint": 30,
+              "DustStorm": 30,
+              "SolarRadiation": 10,
+              "Drought": 30,
+              "SoilMoisture": 35
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 30,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 85,
+              "Flooding": 80,
+              "Humidity": 55,
+              "DewPoint": 35,
+              "DustStorm": 60,
+              "SolarRadiation": 10,
+              "Drought": 10,
+              "SoilMoisture": 55
+            }
+          }
+        }
+      }
+    },
+    "high_water": {
+      "overall": {
+        "Heatwave": 75,
+        "ExtremeWind": 50,
+        "WindGust": 55,
+        "HeavyRainfall": 45,
+        "Flooding": 50,
+        "Humidity": 40,
+        "DewPoint": 25,
+        "DustStorm": 30,
+        "SolarRadiation": 30,
+        "Drought": 90,
+        "SoilMoisture": 90
+      },
+      "profiles": {
+        "rice": {
+          "land_preparation": {
+            "label": "Land Preparation",
+            "susceptibility": {
+              "Heatwave": 25,
+              "ExtremeWind": 5,
+              "WindGust": 5,
+              "HeavyRainfall": 70,
+              "Flooding": 50,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 25,
+              "SolarRadiation": 10,
+              "Drought": 70,
+              "SoilMoisture": 75
+            }
+          },
+          "nursery_seedling_establishment": {
+            "label": "Nursery/Seedling Establishment",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 20,
+              "WindGust": 25,
+              "HeavyRainfall": 60,
+              "Flooding": 70,
+              "Humidity": 30,
+              "DewPoint": 15,
+              "DustStorm": 35,
+              "SolarRadiation": 15,
+              "Drought": 75,
+              "SoilMoisture": 85
+            }
+          },
+          "transplanting_establishment": {
+            "label": "Transplanting/Establishment",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 20,
+              "WindGust": 25,
+              "HeavyRainfall": 60,
+              "Flooding": 70,
+              "Humidity": 25,
+              "DewPoint": 15,
+              "DustStorm": 35,
+              "SolarRadiation": 15,
+              "Drought": 85,
+              "SoilMoisture": 90
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 55,
+              "ExtremeWind": 30,
+              "WindGust": 35,
+              "HeavyRainfall": 45,
+              "Flooding": 55,
+              "Humidity": 35,
+              "DewPoint": 20,
+              "DustStorm": 30,
+              "SolarRadiation": 25,
+              "Drought": 85,
+              "SoilMoisture": 90
+            }
+          },
+          "tillering": {
+            "label": "Tillering",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 30,
+              "WindGust": 35,
+              "HeavyRainfall": 45,
+              "Flooding": 55,
+              "Humidity": 35,
+              "DewPoint": 20,
+              "DustStorm": 30,
+              "SolarRadiation": 25,
+              "Drought": 85,
+              "SoilMoisture": 90
+            }
+          },
+          "panicle_initiation": {
+            "label": "Panicle Initiation",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 35,
+              "WindGust": 40,
+              "HeavyRainfall": 50,
+              "Flooding": 60,
+              "Humidity": 45,
+              "DewPoint": 25,
+              "DustStorm": 30,
+              "SolarRadiation": 25,
+              "Drought": 90,
+              "SoilMoisture": 90
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 95,
+              "ExtremeWind": 45,
+              "WindGust": 55,
+              "HeavyRainfall": 60,
+              "Flooding": 60,
+              "Humidity": 70,
+              "DewPoint": 40,
+              "DustStorm": 35,
+              "SolarRadiation": 30,
+              "Drought": 90,
+              "SoilMoisture": 90
+            }
+          },
+          "grain_filling": {
+            "label": "Grain Filling",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 60,
+              "WindGust": 70,
+              "HeavyRainfall": 50,
+              "Flooding": 60,
+              "Humidity": 50,
+              "DewPoint": 30,
+              "DustStorm": 30,
+              "SolarRadiation": 30,
+              "Drought": 80,
+              "SoilMoisture": 80
+            }
+          },
+          "maturity": {
+            "label": "Maturity",
+            "susceptibility": {
+              "Heatwave": 35,
+              "ExtremeWind": 60,
+              "WindGust": 70,
+              "HeavyRainfall": 65,
+              "Flooding": 55,
+              "Humidity": 40,
+              "DewPoint": 30,
+              "DustStorm": 30,
+              "SolarRadiation": 10,
+              "Drought": 35,
+              "SoilMoisture": 40
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 30,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 90,
+              "Flooding": 85,
+              "Humidity": 50,
+              "DewPoint": 30,
+              "DustStorm": 40,
+              "SolarRadiation": 10,
+              "Drought": 10,
+              "SoilMoisture": 50
+            }
+          }
+        },
+        "sugarcane": {
+          "land_preparation": {
+            "label": "Land Preparation",
+            "susceptibility": {
+              "Heatwave": 20,
+              "ExtremeWind": 5,
+              "WindGust": 5,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 30,
+              "SolarRadiation": 10,
+              "Drought": 45,
+              "SoilMoisture": 80
+            }
+          },
+          "planting": {
+            "label": "Planting",
+            "susceptibility": {
+              "Heatwave": 35,
+              "ExtremeWind": 10,
+              "WindGust": 10,
+              "HeavyRainfall": 70,
+              "Flooding": 75,
+              "Humidity": 20,
+              "DewPoint": 10,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 70,
+              "SoilMoisture": 85
+            }
+          },
+          "germination": {
+            "label": "Germination",
+            "susceptibility": {
+              "Heatwave": 55,
+              "ExtremeWind": 15,
+              "WindGust": 15,
+              "HeavyRainfall": 65,
+              "Flooding": 80,
+              "Humidity": 25,
+              "DewPoint": 15,
+              "DustStorm": 40,
+              "SolarRadiation": 15,
+              "Drought": 85,
+              "SoilMoisture": 90
+            }
+          },
+          "tillering": {
+            "label": "Tillering",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 30,
+              "WindGust": 35,
+              "HeavyRainfall": 55,
+              "Flooding": 65,
+              "Humidity": 30,
+              "DewPoint": 20,
+              "DustStorm": 40,
+              "SolarRadiation": 20,
+              "Drought": 85,
+              "SoilMoisture": 90
+            }
+          },
+          "grand_growth": {
+            "label": "Grand Growth",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 65,
+              "WindGust": 75,
+              "HeavyRainfall": 55,
+              "Flooding": 65,
+              "Humidity": 35,
+              "DewPoint": 20,
+              "DustStorm": 40,
+              "SolarRadiation": 20,
+              "Drought": 95,
+              "SoilMoisture": 95
+            }
+          },
+          "maturation": {
+            "label": "Maturation",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 50,
+              "WindGust": 60,
+              "HeavyRainfall": 40,
+              "Flooding": 50,
+              "Humidity": 30,
+              "DewPoint": 20,
+              "DustStorm": 30,
+              "SolarRadiation": 15,
+              "Drought": 55,
+              "SoilMoisture": 60
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 35,
+              "ExtremeWind": 30,
+              "WindGust": 40,
+              "HeavyRainfall": 85,
+              "Flooding": 85,
+              "Humidity": 35,
+              "DewPoint": 25,
+              "DustStorm": 60,
+              "SolarRadiation": 15,
+              "Drought": 10,
+              "SoilMoisture": 60
+            }
+          }
+        }
+      }
+    },
+    "vegetables": {
+      "overall": {
+        "Heatwave": 80,
+        "ExtremeWind": 45,
+        "WindGust": 55,
+        "HeavyRainfall": 70,
+        "Flooding": 80,
+        "Humidity": 65,
+        "DewPoint": 50,
+        "DustStorm": 45,
+        "SolarRadiation": 40,
+        "Drought": 80,
+        "SoilMoisture": 85
+      },
+      "profiles": {
+        "default": {
+          "land_preparation": {
+            "label": "Land Preparation",
+            "susceptibility": {
+              "Heatwave": 20,
+              "ExtremeWind": 5,
+              "WindGust": 5,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 35,
+              "SoilMoisture": 80
+            }
+          },
+          "planting_sowing": {
+            "label": "Planting/Sowing",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 10,
+              "WindGust": 10,
+              "HeavyRainfall": 75,
+              "Flooding": 70,
+              "Humidity": 30,
+              "DewPoint": 10,
+              "DustStorm": 50,
+              "SolarRadiation": 15,
+              "Drought": 60,
+              "SoilMoisture": 85
+            }
+          },
+          "germination_establishment": {
+            "label": "Germination/Establishment",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 20,
+              "WindGust": 25,
+              "HeavyRainfall": 70,
+              "Flooding": 80,
+              "Humidity": 35,
+              "DewPoint": 20,
+              "DustStorm": 55,
+              "SolarRadiation": 25,
+              "Drought": 75,
+              "SoilMoisture": 90
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 65,
+              "Flooding": 75,
+              "Humidity": 45,
+              "DewPoint": 30,
+              "DustStorm": 40,
+              "SolarRadiation": 30,
+              "Drought": 75,
+              "SoilMoisture": 85
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 40,
+              "WindGust": 50,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 65,
+              "DewPoint": 45,
+              "DustStorm": 35,
+              "SolarRadiation": 35,
+              "Drought": 85,
+              "SoilMoisture": 80
+            }
+          },
+          "tuber_bulb_fruit_development": {
+            "label": "Tuber/Bulb/Fruit Development",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 75,
+              "Flooding": 85,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 35,
+              "SolarRadiation": 45,
+              "Drought": 85,
+              "SoilMoisture": 90
+            }
+          },
+          "maturation": {
+            "label": "Maturation",
+            "susceptibility": {
+              "Heatwave": 65,
+              "ExtremeWind": 30,
+              "WindGust": 40,
+              "HeavyRainfall": 75,
+              "Flooding": 80,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 35,
+              "SolarRadiation": 50,
+              "Drought": 55,
+              "SoilMoisture": 70
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 25,
+              "WindGust": 35,
+              "HeavyRainfall": 85,
+              "Flooding": 85,
+              "Humidity": 50,
+              "DewPoint": 35,
+              "DustStorm": 60,
+              "SolarRadiation": 30,
+              "Drought": 15,
+              "SoilMoisture": 60
+            }
+          }
+        }
+      }
+    },
+    "pulses": {
+      "overall": {
+        "Heatwave": 85,
+        "ExtremeWind": 35,
+        "WindGust": 40,
+        "HeavyRainfall": 70,
+        "Flooding": 75,
+        "Humidity": 60,
+        "DewPoint": 40,
+        "DustStorm": 35,
+        "SolarRadiation": 30,
+        "Drought": 80,
+        "SoilMoisture": 80
+      },
+      "profiles": {
+        "default": {
+          "land_preparation": {
+            "label": "Land Preparation",
+            "susceptibility": {
+              "Heatwave": 15,
+              "ExtremeWind": 5,
+              "WindGust": 5,
+              "HeavyRainfall": 65,
+              "Flooding": 65,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 30,
+              "SoilMoisture": 75
+            }
+          },
+          "sowing_and_germination": {
+            "label": "Sowing & Germination",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 10,
+              "WindGust": 10,
+              "HeavyRainfall": 70,
+              "Flooding": 75,
+              "Humidity": 30,
+              "DewPoint": 10,
+              "DustStorm": 50,
+              "SolarRadiation": 10,
+              "Drought": 65,
+              "SoilMoisture": 85
+            }
+          },
+          "seedling_establishment": {
+            "label": "Seedling Establishment",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 20,
+              "WindGust": 25,
+              "HeavyRainfall": 65,
+              "Flooding": 80,
+              "Humidity": 35,
+              "DewPoint": 15,
+              "DustStorm": 50,
+              "SolarRadiation": 15,
+              "Drought": 65,
+              "SoilMoisture": 80
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 30,
+              "WindGust": 35,
+              "HeavyRainfall": 65,
+              "Flooding": 75,
+              "Humidity": 45,
+              "DewPoint": 25,
+              "DustStorm": 35,
+              "SolarRadiation": 20,
+              "Drought": 65,
+              "SoilMoisture": 75
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 95,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 80,
+              "Flooding": 75,
+              "Humidity": 70,
+              "DewPoint": 50,
+              "DustStorm": 35,
+              "SolarRadiation": 25,
+              "Drought": 85,
+              "SoilMoisture": 85
+            }
+          },
+          "pod_seed_development": {
+            "label": "Pod/Seed Development",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 65,
+              "DewPoint": 45,
+              "DustStorm": 35,
+              "SolarRadiation": 25,
+              "Drought": 85,
+              "SoilMoisture": 85
+            }
+          },
+          "seed_filling": {
+            "label": "Seed Filling",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 60,
+              "Flooding": 65,
+              "Humidity": 55,
+              "DewPoint": 35,
+              "DustStorm": 30,
+              "SolarRadiation": 25,
+              "Drought": 90,
+              "SoilMoisture": 85
+            }
+          },
+          "maturity": {
+            "label": "Maturity",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 45,
+              "WindGust": 55,
+              "HeavyRainfall": 70,
+              "Flooding": 60,
+              "Humidity": 50,
+              "DewPoint": 35,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 35,
+              "SoilMoisture": 40
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 30,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 90,
+              "Flooding": 85,
+              "Humidity": 50,
+              "DewPoint": 35,
+              "DustStorm": 60,
+              "SolarRadiation": 10,
+              "Drought": 10,
+              "SoilMoisture": 50
+            }
+          }
+        }
+      }
+    },
+    "fiber": {
+      "overall": {
+        "Heatwave": 80,
+        "ExtremeWind": 45,
+        "WindGust": 55,
+        "HeavyRainfall": 75,
+        "Flooding": 85,
+        "Humidity": 60,
+        "DewPoint": 40,
+        "DustStorm": 50,
+        "SolarRadiation": 40,
+        "Drought": 75,
+        "SoilMoisture": 80
+      },
+      "profiles": {
+        "cotton": {
+          "land_preparation": {
+            "label": "Land Preparation",
+            "susceptibility": {
+              "Heatwave": 20,
+              "ExtremeWind": 5,
+              "WindGust": 5,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 40,
+              "SoilMoisture": 80
+            }
+          },
+          "sowing_and_germination": {
+            "label": "Sowing & Germination",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 10,
+              "WindGust": 10,
+              "HeavyRainfall": 75,
+              "Flooding": 80,
+              "Humidity": 30,
+              "DewPoint": 10,
+              "DustStorm": 55,
+              "SolarRadiation": 10,
+              "Drought": 65,
+              "SoilMoisture": 85
+            }
+          },
+          "seedling_establishment": {
+            "label": "Seedling Establishment",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 20,
+              "WindGust": 25,
+              "HeavyRainfall": 75,
+              "Flooding": 85,
+              "Humidity": 35,
+              "DewPoint": 15,
+              "DustStorm": 60,
+              "SolarRadiation": 15,
+              "Drought": 70,
+              "SoilMoisture": 85
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 35,
+              "WindGust": 40,
+              "HeavyRainfall": 70,
+              "Flooding": 80,
+              "Humidity": 40,
+              "DewPoint": 20,
+              "DustStorm": 40,
+              "SolarRadiation": 20,
+              "Drought": 70,
+              "SoilMoisture": 80
+            }
+          },
+          "squaring": {
+            "label": "Squaring",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 40,
+              "WindGust": 45,
+              "HeavyRainfall": 70,
+              "Flooding": 80,
+              "Humidity": 45,
+              "DewPoint": 25,
+              "DustStorm": 40,
+              "SolarRadiation": 25,
+              "Drought": 80,
+              "SoilMoisture": 80
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 45,
+              "WindGust": 55,
+              "HeavyRainfall": 75,
+              "Flooding": 85,
+              "Humidity": 60,
+              "DewPoint": 35,
+              "DustStorm": 45,
+              "SolarRadiation": 30,
+              "Drought": 85,
+              "SoilMoisture": 85
+            }
+          },
+          "boll_development": {
+            "label": "Boll Development",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 45,
+              "WindGust": 55,
+              "HeavyRainfall": 75,
+              "Flooding": 85,
+              "Humidity": 65,
+              "DewPoint": 40,
+              "DustStorm": 45,
+              "SolarRadiation": 30,
+              "Drought": 90,
+              "SoilMoisture": 85
+            }
+          },
+          "boll_opening_maturation": {
+            "label": "Boll Opening/Maturation",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 50,
+              "WindGust": 60,
+              "HeavyRainfall": 85,
+              "Flooding": 70,
+              "Humidity": 70,
+              "DewPoint": 45,
+              "DustStorm": 50,
+              "SolarRadiation": 10,
+              "Drought": 40,
+              "SoilMoisture": 50
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 30,
+              "ExtremeWind": 35,
+              "WindGust": 50,
+              "HeavyRainfall": 95,
+              "Flooding": 85,
+              "Humidity": 50,
+              "DewPoint": 35,
+              "DustStorm": 70,
+              "SolarRadiation": 10,
+              "Drought": 10,
+              "SoilMoisture": 55
+            }
+          }
+        },
+        "tobacco": {
+          "nursery_seedling": {
+            "label": "Nursery/Seedling",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 15,
+              "WindGust": 20,
+              "HeavyRainfall": 65,
+              "Flooding": 75,
+              "Humidity": 50,
+              "DewPoint": 25,
+              "DustStorm": 40,
+              "SolarRadiation": 20,
+              "Drought": 70,
+              "SoilMoisture": 85
+            }
+          },
+          "transplanting": {
+            "label": "Transplanting",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 25,
+              "WindGust": 30,
+              "HeavyRainfall": 70,
+              "Flooding": 80,
+              "Humidity": 40,
+              "DewPoint": 20,
+              "DustStorm": 50,
+              "SolarRadiation": 25,
+              "Drought": 85,
+              "SoilMoisture": 90
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 40,
+              "WindGust": 50,
+              "HeavyRainfall": 65,
+              "Flooding": 80,
+              "Humidity": 50,
+              "DewPoint": 25,
+              "DustStorm": 45,
+              "SolarRadiation": 30,
+              "Drought": 75,
+              "SoilMoisture": 85
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 70,
+              "ExtremeWind": 40,
+              "WindGust": 50,
+              "HeavyRainfall": 65,
+              "Flooding": 75,
+              "Humidity": 55,
+              "DewPoint": 30,
+              "DustStorm": 40,
+              "SolarRadiation": 25,
+              "Drought": 75,
+              "SoilMoisture": 80
+            }
+          },
+          "leaf_development_maturation": {
+            "label": "Leaf Development/Maturation",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 50,
+              "WindGust": 65,
+              "HeavyRainfall": 75,
+              "Flooding": 80,
+              "Humidity": 65,
+              "DewPoint": 40,
+              "DustStorm": 55,
+              "SolarRadiation": 40,
+              "Drought": 80,
+              "SoilMoisture": 80
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 35,
+              "ExtremeWind": 40,
+              "WindGust": 55,
+              "HeavyRainfall": 90,
+              "Flooding": 85,
+              "Humidity": 55,
+              "DewPoint": 35,
+              "DustStorm": 60,
+              "SolarRadiation": 15,
+              "Drought": 15,
+              "SoilMoisture": 55
+            }
+          },
+          "curing": {
+            "label": "Curing",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 45,
+              "WindGust": 55,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 90,
+              "DewPoint": 80,
+              "DustStorm": 40,
+              "SolarRadiation": 20,
+              "Drought": 15,
+              "SoilMoisture": 20
+            }
+          }
+        }
+      }
+    },
+    "fruit": {
+      "overall": {
+        "Heatwave": 80,
+        "ExtremeWind": 65,
+        "WindGust": 70,
+        "HeavyRainfall": 70,
+        "Flooding": 75,
+        "Humidity": 60,
+        "DewPoint": 45,
+        "DustStorm": 55,
+        "SolarRadiation": 60,
+        "Drought": 80,
+        "SoilMoisture": 75
+      },
+      "profiles": {
+        "default": {
+          "dormancy_rest_period": {
+            "label": "Dormancy/Rest Period",
+            "susceptibility": {
+              "Heatwave": 55,
+              "ExtremeWind": 45,
+              "WindGust": 45,
+              "HeavyRainfall": 45,
+              "Flooding": 60,
+              "Humidity": 40,
+              "DewPoint": 25,
+              "DustStorm": 30,
+              "SolarRadiation": 10,
+              "Drought": 40,
+              "SoilMoisture": 50
+            }
+          },
+          "bud_development": {
+            "label": "Bud Development",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 50,
+              "WindGust": 55,
+              "HeavyRainfall": 55,
+              "Flooding": 60,
+              "Humidity": 45,
+              "DewPoint": 30,
+              "DustStorm": 35,
+              "SolarRadiation": 20,
+              "Drought": 55,
+              "SoilMoisture": 55
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 70,
+              "WindGust": 80,
+              "HeavyRainfall": 75,
+              "Flooding": 65,
+              "Humidity": 70,
+              "DewPoint": 50,
+              "DustStorm": 50,
+              "SolarRadiation": 25,
+              "Drought": 65,
+              "SoilMoisture": 60
+            }
+          },
+          "pollination": {
+            "label": "Pollination",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 65,
+              "WindGust": 70,
+              "HeavyRainfall": 80,
+              "Flooding": 60,
+              "Humidity": 70,
+              "DewPoint": 50,
+              "DustStorm": 55,
+              "SolarRadiation": 20,
+              "Drought": 60,
+              "SoilMoisture": 55
+            }
+          },
+          "fruit_set": {
+            "label": "Fruit Set",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 70,
+              "WindGust": 80,
+              "HeavyRainfall": 70,
+              "Flooding": 65,
+              "Humidity": 65,
+              "DewPoint": 45,
+              "DustStorm": 50,
+              "SolarRadiation": 30,
+              "Drought": 75,
+              "SoilMoisture": 65
+            }
+          },
+          "fruit_development": {
+            "label": "Fruit Development",
+            "susceptibility": {
+              "Heatwave": 80,
+              "ExtremeWind": 65,
+              "WindGust": 75,
+              "HeavyRainfall": 70,
+              "Flooding": 70,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 45,
+              "SolarRadiation": 65,
+              "Drought": 85,
+              "SoilMoisture": 75
+            }
+          },
+          "fruit_maturation": {
+            "label": "Fruit Maturation",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 70,
+              "WindGust": 80,
+              "HeavyRainfall": 80,
+              "Flooding": 70,
+              "Humidity": 70,
+              "DewPoint": 45,
+              "DustStorm": 50,
+              "SolarRadiation": 70,
+              "Drought": 70,
+              "SoilMoisture": 65
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 55,
+              "WindGust": 65,
+              "HeavyRainfall": 90,
+              "Flooding": 90,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 60,
+              "SolarRadiation": 40,
+              "Drought": 25,
+              "SoilMoisture": 55
+            }
+          },
+          "post_harvest_recovery": {
+            "label": "Post-Harvest/Recovery",
+            "susceptibility": {
+              "Heatwave": 65,
+              "ExtremeWind": 55,
+              "WindGust": 60,
+              "HeavyRainfall": 55,
+              "Flooding": 75,
+              "Humidity": 40,
+              "DewPoint": 25,
+              "DustStorm": 35,
+              "SolarRadiation": 30,
+              "Drought": 80,
+              "SoilMoisture": 70
+            }
+          }
+        }
+      }
+    },
+    "irrigation": {
+      "overall": {
+        "Heatwave": 55,
+        "ExtremeWind": 40,
+        "WindGust": 45,
+        "HeavyRainfall": 55,
+        "Flooding": 85,
+        "Humidity": 20,
+        "DewPoint": 15,
+        "DustStorm": 55,
+        "SolarRadiation": 40,
+        "Drought": 90,
+        "SoilMoisture": 70
+      },
+      "profiles": {
+        "default": {
+          "in_operation": {
+            "label": "In Operation",
+            "susceptibility": {
+              "Heatwave": 65,
+              "ExtremeWind": 45,
+              "WindGust": 50,
+              "HeavyRainfall": 50,
+              "Flooding": 85,
+              "Humidity": 20,
+              "DewPoint": 15,
+              "DustStorm": 55,
+              "SolarRadiation": 40,
+              "Drought": 90,
+              "SoilMoisture": 75
+            }
+          },
+          "idle_standby": {
+            "label": "Idle/Standby",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 35,
+              "WindGust": 40,
+              "HeavyRainfall": 55,
+              "Flooding": 85,
+              "Humidity": 15,
+              "DewPoint": 15,
+              "DustStorm": 50,
+              "SolarRadiation": 40,
+              "Drought": 60,
+              "SoilMoisture": 45
+            }
+          }
+        }
+      }
+    },
+    "water_sources": {
+      "overall": {
+        "Heatwave": 60,
+        "ExtremeWind": 15,
+        "WindGust": 15,
+        "HeavyRainfall": 50,
+        "Flooding": 75,
+        "Humidity": 10,
+        "DewPoint": 5,
+        "DustStorm": 55,
+        "SolarRadiation": 40,
+        "Drought": 100,
+        "SoilMoisture": 60
+      },
+      "profiles": {
+        "default": {
+          "normal_supply": {
+            "label": "Normal Supply",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 15,
+              "WindGust": 15,
+              "HeavyRainfall": 45,
+              "Flooding": 75,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 50,
+              "SolarRadiation": 35,
+              "Drought": 85,
+              "SoilMoisture": 50
+            }
+          },
+          "low_supply_stressed": {
+            "label": "Low Supply/Stressed",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 15,
+              "WindGust": 15,
+              "HeavyRainfall": 50,
+              "Flooding": 80,
+              "Humidity": 10,
+              "DewPoint": 5,
+              "DustStorm": 60,
+              "SolarRadiation": 50,
+              "Drought": 100,
+              "SoilMoisture": 70
+            }
+          }
+        }
+      }
+    },
+    "drainage": {
+      "overall": {
+        "Heatwave": 15,
+        "ExtremeWind": 20,
+        "WindGust": 20,
+        "HeavyRainfall": 95,
+        "Flooding": 100,
+        "Humidity": 10,
+        "DewPoint": 10,
+        "DustStorm": 40,
+        "SolarRadiation": 10,
+        "Drought": 25,
+        "SoilMoisture": 65
+      },
+      "profiles": {
+        "default": {
+          "dry_clear_channels": {
+            "label": "Dry/Clear Channels",
+            "susceptibility": {
+              "Heatwave": 10,
+              "ExtremeWind": 20,
+              "WindGust": 20,
+              "HeavyRainfall": 90,
+              "Flooding": 95,
+              "Humidity": 10,
+              "DewPoint": 10,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 20,
+              "SoilMoisture": 55
+            }
+          },
+          "flowing_loaded": {
+            "label": "Flowing/Loaded",
+            "susceptibility": {
+              "Heatwave": 15,
+              "ExtremeWind": 20,
+              "WindGust": 20,
+              "HeavyRainfall": 100,
+              "Flooding": 100,
+              "Humidity": 10,
+              "DewPoint": 10,
+              "DustStorm": 45,
+              "SolarRadiation": 10,
+              "Drought": 25,
+              "SoilMoisture": 75
+            }
+          }
+        }
+      }
+    },
+    "soil": {
+      "overall": {
+        "Heatwave": 50,
+        "ExtremeWind": 70,
+        "WindGust": 55,
+        "HeavyRainfall": 95,
+        "Flooding": 95,
+        "Humidity": 25,
+        "DewPoint": 10,
+        "DustStorm": 80,
+        "SolarRadiation": 35,
+        "Drought": 90,
+        "SoilMoisture": 100
+      },
+      "profiles": {}
+    },
+    "livestock": {
+      "overall": {
+        "Heatwave": 90,
+        "ExtremeWind": 30,
+        "WindGust": 30,
+        "HeavyRainfall": 45,
+        "Flooding": 75,
+        "Humidity": 80,
+        "DewPoint": 55,
+        "DustStorm": 50,
+        "SolarRadiation": 60,
+        "Drought": 85,
+        "SoilMoisture": 45
+      },
+      "profiles": {
+        "default": {
+          "breeding": {
+            "label": "Breeding",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 15,
+              "WindGust": 15,
+              "HeavyRainfall": 30,
+              "Flooding": 45,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 35,
+              "SolarRadiation": 50,
+              "Drought": 60,
+              "SoilMoisture": 25
+            }
+          },
+          "gestation": {
+            "label": "Gestation",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 15,
+              "WindGust": 15,
+              "HeavyRainfall": 30,
+              "Flooding": 50,
+              "Humidity": 55,
+              "DewPoint": 35,
+              "DustStorm": 30,
+              "SolarRadiation": 45,
+              "Drought": 60,
+              "SoilMoisture": 25
+            }
+          },
+          "birth": {
+            "label": "Birth",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 25,
+              "WindGust": 25,
+              "HeavyRainfall": 55,
+              "Flooding": 60,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 35,
+              "SolarRadiation": 40,
+              "Drought": 50,
+              "SoilMoisture": 30
+            }
+          },
+          "growth": {
+            "label": "Growth",
+            "susceptibility": {
+              "Heatwave": 80,
+              "ExtremeWind": 20,
+              "WindGust": 20,
+              "HeavyRainfall": 35,
+              "Flooding": 60,
+              "Humidity": 65,
+              "DewPoint": 45,
+              "DustStorm": 35,
+              "SolarRadiation": 45,
+              "Drought": 70,
+              "SoilMoisture": 40
+            }
+          },
+          "production": {
+            "label": "Production",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 25,
+              "WindGust": 25,
+              "HeavyRainfall": 35,
+              "Flooding": 60,
+              "Humidity": 80,
+              "DewPoint": 55,
+              "DustStorm": 45,
+              "SolarRadiation": 55,
+              "Drought": 80,
+              "SoilMoisture": 40
+            }
+          },
+          "reproduction": {
+            "label": "Reproduction",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 15,
+              "WindGust": 15,
+              "HeavyRainfall": 30,
+              "Flooding": 45,
+              "Humidity": 65,
+              "DewPoint": 40,
+              "DustStorm": 35,
+              "SolarRadiation": 50,
+              "Drought": 65,
+              "SoilMoisture": 30
+            }
+          }
+        }
+      }
+    },
+    "poultry": {
+      "overall": {
+        "Heatwave": 95,
+        "ExtremeWind": 30,
+        "WindGust": 30,
+        "HeavyRainfall": 40,
+        "Flooding": 60,
+        "Humidity": 75,
+        "DewPoint": 50,
+        "DustStorm": 55,
+        "SolarRadiation": 35,
+        "Drought": 65,
+        "SoilMoisture": 15
+      },
+      "profiles": {
+        "default": {
+          "hatching": {
+            "label": "Hatching",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 15,
+              "WindGust": 15,
+              "HeavyRainfall": 25,
+              "Flooding": 45,
+              "Humidity": 80,
+              "DewPoint": 60,
+              "DustStorm": 35,
+              "SolarRadiation": 10,
+              "Drought": 35,
+              "SoilMoisture": 10
+            }
+          },
+          "brooding": {
+            "label": "Brooding",
+            "susceptibility": {
+              "Heatwave": 70,
+              "ExtremeWind": 20,
+              "WindGust": 20,
+              "HeavyRainfall": 35,
+              "Flooding": 55,
+              "Humidity": 70,
+              "DewPoint": 50,
+              "DustStorm": 40,
+              "SolarRadiation": 10,
+              "Drought": 45,
+              "SoilMoisture": 10
+            }
+          },
+          "growing": {
+            "label": "Growing",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 25,
+              "WindGust": 25,
+              "HeavyRainfall": 35,
+              "Flooding": 55,
+              "Humidity": 75,
+              "DewPoint": 50,
+              "DustStorm": 50,
+              "SolarRadiation": 20,
+              "Drought": 60,
+              "SoilMoisture": 10
+            }
+          },
+          "development": {
+            "label": "Development",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 25,
+              "WindGust": 25,
+              "HeavyRainfall": 35,
+              "Flooding": 55,
+              "Humidity": 75,
+              "DewPoint": 50,
+              "DustStorm": 50,
+              "SolarRadiation": 20,
+              "Drought": 60,
+              "SoilMoisture": 10
+            }
+          },
+          "egg_meat_production": {
+            "label": "Egg/Meat Production",
+            "susceptibility": {
+              "Heatwave": 95,
+              "ExtremeWind": 30,
+              "WindGust": 30,
+              "HeavyRainfall": 40,
+              "Flooding": 60,
+              "Humidity": 80,
+              "DewPoint": 55,
+              "DustStorm": 55,
+              "SolarRadiation": 25,
+              "Drought": 70,
+              "SoilMoisture": 10
+            }
+          }
+        }
+      }
+    },
+    "animal_housing": {
+      "overall": {
+        "Heatwave": 80,
+        "ExtremeWind": 70,
+        "WindGust": 70,
+        "HeavyRainfall": 70,
+        "Flooding": 85,
+        "Humidity": 80,
+        "DewPoint": 60,
+        "DustStorm": 60,
+        "SolarRadiation": 45,
+        "Drought": 80,
+        "SoilMoisture": 55
+      },
+      "profiles": {}
+    },
+    "farm_buildings": {
+      "overall": {
+        "Heatwave": 40,
+        "ExtremeWind": 85,
+        "WindGust": 85,
+        "HeavyRainfall": 70,
+        "Flooding": 80,
+        "Humidity": 45,
+        "DewPoint": 30,
+        "DustStorm": 40,
+        "SolarRadiation": 40,
+        "Drought": 30,
+        "SoilMoisture": 55
+      },
+      "profiles": {}
+    },
+    "machinery": {
+      "overall": {
+        "Heatwave": 55,
+        "ExtremeWind": 35,
+        "WindGust": 40,
+        "HeavyRainfall": 80,
+        "Flooding": 85,
+        "Humidity": 40,
+        "DewPoint": 35,
+        "DustStorm": 75,
+        "SolarRadiation": 30,
+        "Drought": 30,
+        "SoilMoisture": 85
+      },
+      "profiles": {}
+    },
+    "farm_roads": {
+      "overall": {
+        "Heatwave": 50,
+        "ExtremeWind": 30,
+        "WindGust": 30,
+        "HeavyRainfall": 90,
+        "Flooding": 95,
+        "Humidity": 20,
+        "DewPoint": 15,
+        "DustStorm": 55,
+        "SolarRadiation": 35,
+        "Drought": 35,
+        "SoilMoisture": 80
+      },
+      "profiles": {}
+    },
+    "electricity": {
+      "overall": {
+        "Heatwave": 75,
+        "ExtremeWind": 70,
+        "WindGust": 75,
+        "HeavyRainfall": 60,
+        "Flooding": 85,
+        "Humidity": 50,
+        "DewPoint": 50,
+        "DustStorm": 65,
+        "SolarRadiation": 40,
+        "Drought": 55,
+        "SoilMoisture": 35
+      },
+      "profiles": {}
+    },
+    "seed_storage": {
+      "overall": {
+        "Heatwave": 75,
+        "ExtremeWind": 40,
+        "WindGust": 45,
+        "HeavyRainfall": 65,
+        "Flooding": 90,
+        "Humidity": 90,
+        "DewPoint": 75,
+        "DustStorm": 45,
+        "SolarRadiation": 30,
+        "Drought": 15,
+        "SoilMoisture": 20
+      },
+      "profiles": {}
+    },
+    "grain_storage": {
+      "overall": {
+        "Heatwave": 70,
+        "ExtremeWind": 45,
+        "WindGust": 50,
+        "HeavyRainfall": 70,
+        "Flooding": 90,
+        "Humidity": 95,
+        "DewPoint": 80,
+        "DustStorm": 50,
+        "SolarRadiation": 30,
+        "Drought": 20,
+        "SoilMoisture": 25
+      },
+      "profiles": {}
+    },
+    "cold_storage": {
+      "overall": {
+        "Heatwave": 90,
+        "ExtremeWind": 45,
+        "WindGust": 50,
+        "HeavyRainfall": 55,
+        "Flooding": 90,
+        "Humidity": 75,
+        "DewPoint": 70,
+        "DustStorm": 65,
+        "SolarRadiation": 50,
+        "Drought": 55,
+        "SoilMoisture": 25
+      },
+      "profiles": {}
+    },
+    "post_harvest": {
+      "overall": {
+        "Heatwave": 70,
+        "ExtremeWind": 40,
+        "WindGust": 45,
+        "HeavyRainfall": 80,
+        "Flooding": 90,
+        "Humidity": 85,
+        "DewPoint": 70,
+        "DustStorm": 65,
+        "SolarRadiation": 60,
+        "Drought": 45,
+        "SoilMoisture": 30
+      },
+      "profiles": {
+        "default": {
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 45,
+              "ExtremeWind": 40,
+              "WindGust": 50,
+              "HeavyRainfall": 85,
+              "Flooding": 85,
+              "Humidity": 55,
+              "DewPoint": 40,
+              "DustStorm": 60,
+              "SolarRadiation": 25,
+              "Drought": 15,
+              "SoilMoisture": 60
+            }
+          },
+          "transport": {
+            "label": "Transport",
+            "susceptibility": {
+              "Heatwave": 50,
+              "ExtremeWind": 50,
+              "WindGust": 60,
+              "HeavyRainfall": 85,
+              "Flooding": 90,
+              "Humidity": 35,
+              "DewPoint": 25,
+              "DustStorm": 65,
+              "SolarRadiation": 25,
+              "Drought": 15,
+              "SoilMoisture": 50
+            }
+          },
+          "drying": {
+            "label": "Drying",
+            "susceptibility": {
+              "Heatwave": 65,
+              "ExtremeWind": 40,
+              "WindGust": 50,
+              "HeavyRainfall": 90,
+              "Flooding": 80,
+              "Humidity": 90,
+              "DewPoint": 75,
+              "DustStorm": 60,
+              "SolarRadiation": 50,
+              "Drought": 10,
+              "SoilMoisture": 15
+            }
+          },
+          "cleaning": {
+            "label": "Cleaning",
+            "susceptibility": {
+              "Heatwave": 40,
+              "ExtremeWind": 35,
+              "WindGust": 45,
+              "HeavyRainfall": 70,
+              "Flooding": 80,
+              "Humidity": 60,
+              "DewPoint": 40,
+              "DustStorm": 65,
+              "SolarRadiation": 10,
+              "Drought": 10,
+              "SoilMoisture": 15
+            }
+          },
+          "processing": {
+            "label": "Processing",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 35,
+              "WindGust": 40,
+              "HeavyRainfall": 60,
+              "Flooding": 90,
+              "Humidity": 70,
+              "DewPoint": 60,
+              "DustStorm": 60,
+              "SolarRadiation": 15,
+              "Drought": 40,
+              "SoilMoisture": 15
+            }
+          },
+          "storage": {
+            "label": "Storage",
+            "susceptibility": {
+              "Heatwave": 70,
+              "ExtremeWind": 45,
+              "WindGust": 50,
+              "HeavyRainfall": 70,
+              "Flooding": 90,
+              "Humidity": 95,
+              "DewPoint": 80,
+              "DustStorm": 50,
+              "SolarRadiation": 30,
+              "Drought": 20,
+              "SoilMoisture": 25
+            }
+          },
+          "distribution": {
+            "label": "Distribution",
+            "susceptibility": {
+              "Heatwave": 55,
+              "ExtremeWind": 40,
+              "WindGust": 50,
+              "HeavyRainfall": 80,
+              "Flooding": 90,
+              "Humidity": 50,
+              "DewPoint": 40,
+              "DustStorm": 60,
+              "SolarRadiation": 25,
+              "Drought": 15,
+              "SoilMoisture": 40
+            }
+          }
+        }
+      }
+    },
+    "greenhouse": {
+      "overall": {
+        "Heatwave": 90,
+        "ExtremeWind": 85,
+        "WindGust": 90,
+        "HeavyRainfall": 70,
+        "Flooding": 75,
+        "Humidity": 80,
+        "DewPoint": 80,
+        "DustStorm": 70,
+        "SolarRadiation": 65,
+        "Drought": 60,
+        "SoilMoisture": 35
+      },
+      "profiles": {
+        "default": {
+          "planting": {
+            "label": "Planting",
+            "susceptibility": {
+              "Heatwave": 65,
+              "ExtremeWind": 70,
+              "WindGust": 75,
+              "HeavyRainfall": 55,
+              "Flooding": 70,
+              "Humidity": 55,
+              "DewPoint": 60,
+              "DustStorm": 55,
+              "SolarRadiation": 45,
+              "Drought": 55,
+              "SoilMoisture": 35
+            }
+          },
+          "germination": {
+            "label": "Germination",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 70,
+              "WindGust": 75,
+              "HeavyRainfall": 55,
+              "Flooding": 70,
+              "Humidity": 70,
+              "DewPoint": 70,
+              "DustStorm": 55,
+              "SolarRadiation": 50,
+              "Drought": 60,
+              "SoilMoisture": 40
+            }
+          },
+          "vegetative_growth": {
+            "label": "Vegetative Growth",
+            "susceptibility": {
+              "Heatwave": 80,
+              "ExtremeWind": 75,
+              "WindGust": 80,
+              "HeavyRainfall": 60,
+              "Flooding": 70,
+              "Humidity": 70,
+              "DewPoint": 70,
+              "DustStorm": 55,
+              "SolarRadiation": 55,
+              "Drought": 65,
+              "SoilMoisture": 40
+            }
+          },
+          "flowering": {
+            "label": "Flowering",
+            "susceptibility": {
+              "Heatwave": 90,
+              "ExtremeWind": 80,
+              "WindGust": 85,
+              "HeavyRainfall": 60,
+              "Flooding": 70,
+              "Humidity": 75,
+              "DewPoint": 75,
+              "DustStorm": 55,
+              "SolarRadiation": 55,
+              "Drought": 70,
+              "SoilMoisture": 35
+            }
+          },
+          "fruit_produce_development": {
+            "label": "Fruit/Produce Development",
+            "susceptibility": {
+              "Heatwave": 85,
+              "ExtremeWind": 85,
+              "WindGust": 90,
+              "HeavyRainfall": 65,
+              "Flooding": 75,
+              "Humidity": 75,
+              "DewPoint": 75,
+              "DustStorm": 60,
+              "SolarRadiation": 60,
+              "Drought": 75,
+              "SoilMoisture": 35
+            }
+          },
+          "maturation": {
+            "label": "Maturation",
+            "susceptibility": {
+              "Heatwave": 75,
+              "ExtremeWind": 85,
+              "WindGust": 90,
+              "HeavyRainfall": 65,
+              "Flooding": 75,
+              "Humidity": 80,
+              "DewPoint": 80,
+              "DustStorm": 60,
+              "SolarRadiation": 60,
+              "Drought": 55,
+              "SoilMoisture": 30
+            }
+          },
+          "harvest": {
+            "label": "Harvest",
+            "susceptibility": {
+              "Heatwave": 60,
+              "ExtremeWind": 80,
+              "WindGust": 85,
+              "HeavyRainfall": 70,
+              "Flooding": 80,
+              "Humidity": 70,
+              "DewPoint": 70,
+              "DustStorm": 60,
+              "SolarRadiation": 40,
+              "Drought": 40,
+              "SoilMoisture": 30
+            }
+          }
+        }
+      }
+    }
+  }
+}

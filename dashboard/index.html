@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agriculture assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #15231a;
+    --muted: #5f6f65;
+    --line: #d5e0d7;
+    --paper: #e8f0ea;
+    --panel: #f7fbf7;
+    --panel-soft: #eef6f0;
+    --accent: #1f7a45;
+    --accent-deep: #155c33;
+    --normal: #1f6b45;
+    --monitor: #8a6410;
+    --caution: #b25e0a;
+    --restrict: #c2410c;
+    --stop: #9f1d1d;
+    --radius: 12px;
+    --shadow: 0 10px 28px rgba(21, 35, 26, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    color: var(--ink);
+    font: 14.5px/1.5 Outfit, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(1200px 480px at 12% -10%, rgba(47, 140, 78, 0.16), transparent 55%),
+      radial-gradient(900px 420px at 90% 0%, rgba(31, 92, 55, 0.10), transparent 50%),
+      linear-gradient(180deg, #f4faf5 0%, var(--paper) 42%, #e3ece5 100%);
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 24px;
+    height: 68px;
+    flex: 0 0 auto;
+    background: rgba(247, 251, 247, 0.88);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .mark {
+    width: 36px; height: 36px; border-radius: 10px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #2f9d58, var(--accent-deep));
+    color: #f7fbf7;
+  }
+  .mark svg { width: 18px; height: 18px; display: block; }
+  header h1 {
+    margin: 0;
+    font-family: Sora, Outfit, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .header-note { color: var(--muted); font-size: 13px; max-width: 34ch; text-align: right; }
+  .kicker {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 650; font-family: Sora, Outfit, sans-serif;
+  }
+  main {
+    flex: 1; min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  }
+  .col { overflow: auto; min-height: 0; min-width: 0; }
+  .col::-webkit-scrollbar { width: 10px; }
+  .col::-webkit-scrollbar-thumb { background: #c5d4c9; border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+  .inputs {
+    border-right: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(247,251,247,0.96), rgba(238,246,240,0.94));
+  }
+  .results {
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.28), transparent 180px),
+      transparent;
+  }
+  .pad { padding: 18px 20px 36px; }
+  .sticky {
+    position: sticky; top: 0; z-index: 2;
+    margin: -18px -20px 18px;
+    padding: 16px 20px 14px;
+    background: rgba(247, 251, 247, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  label.field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 500; }
+  label.field input, select {
+    font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid #c7d5cb; border-radius: 8px; padding: 9px 10px;
+    transition: border-color 140ms ease, box-shadow 140ms ease;
+  }
+  select { width: 100%; margin: 0 0 4px; }
+  input:hover, select:hover { border-color: #a8bfb0; }
+  input:focus, select:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(31, 122, 69, 0.16);
+  }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-weight: 600;
+    border: 1px solid var(--ink); background: var(--ink); color: #f7fbf7;
+    border-radius: 8px; padding: 9px 13px; cursor: pointer;
+    transition: transform 120ms ease, background 140ms ease, border-color 140ms ease, opacity 140ms ease;
+  }
+  button:hover { background: #24352a; }
+  button:active { transform: translateY(1px); }
+  button.ghost { background: transparent; color: var(--ink); border-color: #b7c8bb; }
+  button.ghost:hover { background: rgba(31, 122, 69, 0.08); border-color: #8eaa97; }
+  button.primary { background: var(--accent); border-color: var(--accent-deep); }
+  button.primary:hover { background: var(--accent-deep); }
+  button:disabled { opacity: 0.55; cursor: wait; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  h2 {
+    margin: 22px 0 10px;
+    font-family: Sora, Outfit, sans-serif;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700;
+  }
+  .checks { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .checks label {
+    display: flex; gap: 10px; align-items: flex-start;
+    color: var(--ink); font-size: 13px; line-height: 1.35;
+    padding: 8px 10px; border: 1px solid transparent; border-radius: 8px;
+    background: rgba(255,255,255,0.35);
+  }
+  .checks label:hover { border-color: var(--line); background: #fff; }
+  .checks input { margin-top: 2px; accent-color: var(--accent); }
+  .loc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+  .loc button { grid-column: 1 / -1; width: 100%; }
+  .summary { color: var(--muted); font-size: 13px; margin: 8px 0 12px; line-height: 1.45; }
+  [hidden] { display: none !important; }
+  .status-wrap {
+    margin: 0 0 14px; padding: 10px 12px; border-radius: 8px;
+    background: rgba(31, 122, 69, 0.08); border: 1px solid rgba(31, 122, 69, 0.16);
+  }
+  .status-wrap.is-error { background: rgba(159, 29, 29, 0.08); border-color: rgba(159, 29, 29, 0.18); }
+  .status { margin: 0; color: var(--muted); font-size: 13px; }
+  .status-wrap.is-error .status { color: var(--stop); }
+  .empty {
+    margin-top: 28px; padding: 28px 24px; border: 1px dashed #b9cbbd; border-radius: 16px;
+    background: rgba(255,255,255,0.45); color: var(--muted); max-width: 42ch;
+  }
+  .empty strong { display: block; color: var(--ink); font-family: Sora, Outfit, sans-serif; font-size: 18px; margin-bottom: 6px; }
+  .result-hero, .action-card, .suscept {
+    border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,0.82);
+    padding: 18px; margin-bottom: 16px; min-width: 0; box-shadow: var(--shadow);
+  }
+  .result-hero, .action-card, .suscept, .ex-block { animation: rise 320ms ease both; }
+  .ex-block { animation-delay: 60ms; }
+  .suscept { animation-delay: 110ms; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .kicker, .hz-name, .hz-read, .action-card p { overflow-wrap: anywhere; }
+  .band-normal { box-shadow: inset 5px 0 0 var(--normal), var(--shadow); }
+  .band-monitor { box-shadow: inset 5px 0 0 var(--monitor), var(--shadow); }
+  .band-caution { box-shadow: inset 5px 0 0 var(--caution), var(--shadow); }
+  .band-restrict { box-shadow: inset 5px 0 0 var(--restrict), var(--shadow); }
+  .band-stop { box-shadow: inset 5px 0 0 var(--stop), var(--shadow); }
+  .result-hero.band-stop { background: #fff8f7; }
+  .result-hero.band-restrict { background: #fff9f6; }
+  .action-card.band-stop {
+    background: #fff1f1;
+    border-color: #f0c7c7;
+  }
+  .action-card.band-restrict {
+    background: #fff6f1;
+    border-color: #f3d4c4;
+  }
+  .action-card.band-caution { background: #fffaf3; }
+  .action-card.band-monitor { background: #fffdf6; }
+  .action-card.band-stop .trigger .kicker,
+  .action-card.band-stop .cause,
+  .action-card.band-stop .detail-name { color: #b42318; }
+  .action-card.band-restrict .trigger .kicker,
+  .action-card.band-restrict .cause,
+  .action-card.band-restrict .detail-name { color: #c2410c; }
+  .action-card.band-caution .trigger .kicker,
+  .action-card.band-caution .cause,
+  .action-card.band-caution .detail-name { color: var(--caution); }
+  .action-card.band-monitor .trigger .kicker,
+  .action-card.band-monitor .cause,
+  .action-card.band-monitor .detail-name { color: var(--monitor); }
+  .band-normal .decision { color: var(--normal); }
+  .band-monitor .decision { color: var(--monitor); }
+  .band-caution .decision { color: var(--caution); }
+  .band-restrict .decision { color: var(--restrict); }
+  .band-stop .decision { color: var(--stop); }
+  .decision {
+    font-family: Sora, Outfit, sans-serif;
+    font-size: clamp(22px, 3vw, 30px); font-weight: 700;
+    letter-spacing: -0.04em; margin: 0; overflow-wrap: anywhere;
+  }
+  .score-num {
+    font-variant-numeric: tabular-nums; font-size: clamp(26px, 3vw, 34px);
+    font-weight: 700; flex: 0 0 auto; line-height: 1;
+  }
+  .hero-top { display: flex; justify-content: space-between; gap: 14px; align-items: start; flex-wrap: wrap; min-width: 0; }
+  .hero-top > div { min-width: 0; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; margin-top: 14px; }
+  .metric {
+    background: var(--panel-soft); border: 1px solid var(--line);
+    border-radius: 10px; padding: 10px 11px; min-width: 0; overflow-wrap: anywhere;
+  }
+  .metric b { display: block; margin-top: 4px; font-size: 20px; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .facts li {
+    margin: 0; padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px;
+    background: #fff; color: var(--muted); font-size: 12px; font-weight: 500;
+  }
+  .action-card p { margin: 8px 0 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #1c1917; }
+  .trigger { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(180, 35, 24, 0.16); }
+  .trigger .cause {
+    margin: 2px 0 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--stop);
+  }
+  .trigger .detail { margin: 8px 0 0; font-size: 13.5px; font-weight: 500; line-height: 1.5; color: #3f3a36; }
+  .detail-name { font-weight: 700; }
+  .detail-read { font-weight: 500; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 8px 0 12px; }
+  .section-head h2 { margin: 0; }
+  .section-head .hint { color: var(--muted); font-size: 12px; }
+  .s-row { display: grid; grid-template-columns: minmax(0, 180px) minmax(40px, 1fr) 36px; gap: 10px; align-items: center; margin-bottom: 10px; font-size: 13px; }
+  .s-label { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .s-label span:last-child { overflow-wrap: anywhere; }
+  .hz-icon, .s-icon {
+    flex: 0 0 auto; width: 36px; height: 36px; border-radius: 10px;
+    display: grid; place-items: center; background: #e4efe7; color: #274433;
+  }
+  .s-icon { width: 28px; height: 28px; border-radius: 8px; }
+  .hz-icon svg, .s-icon svg { width: 18px; height: 18px; display: block; }
+  .s-icon svg { width: 14px; height: 14px; }
+  .hz-icon.ic-Heatwave { background: #fde8ea; color: #e11d48; }
+  .hz-icon.ic-ExtremeWind, .hz-icon.ic-WindGust { background: #e7f1fb; color: #2563eb; }
+  .hz-icon.ic-HeavyRainfall { background: #e5f6f4; color: #0f766e; }
+  .hz-icon.ic-Flooding { background: #e8f0fb; color: #3b6fd8; }
+  .hz-icon.ic-Humidity { background: #e5f7fb; color: #0891b2; }
+  .hz-icon.ic-DewPoint { background: #f3e8ff; color: #7c3aed; }
+  .hz-icon.ic-DustStorm { background: #f6f0e6; color: #a16207; }
+  .hz-icon.ic-SolarRadiation { background: #fff1e6; color: #ea580c; }
+  .hz-icon.ic-Drought { background: #fdecc8; color: #c2410c; }
+  .hz-icon.ic-SoilMoisture { background: #e7f3ea; color: #3f6b4e; }
+  .hz-icon.ic-WaterSupply { background: #e6f2fb; color: #1d4ed8; }
+  .hz-icon.ic-NightTemperature { background: #ece9fb; color: #4f46e5; }
+  .hz-icon.ic-LeafWetness { background: #e5f6ea; color: #15803d; }
+  .hz-icon.ic-PowerFailure { background: #fff4d6; color: #b45309; }
+  .s-track, .ex-track { height: 8px; background: #dce7df; border-radius: 8px; overflow: hidden; }
+  .ex-track { height: 5px; }
+  .s-fill, .ex-fill { height: 100%; border-radius: 8px; background: #274433; transition: width 420ms ease; }
+  .ex-fill.risk { background: var(--accent); }
+  .s-num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .hz {
+    background: rgba(255,255,255,0.88); border: 1px solid #d5e2d8; border-radius: 14px;
+    padding: 14px; transition: border-color 160ms ease, transform 160ms ease;
+    animation: rise 360ms ease both;
+  }
+  .hz:nth-child(1) { animation-delay: 40ms; }
+  .hz:nth-child(2) { animation-delay: 70ms; }
+  .hz:nth-child(3) { animation-delay: 100ms; }
+  .hz:nth-child(4) { animation-delay: 130ms; }
+  .hz:nth-child(5) { animation-delay: 160ms; }
+  .hz:nth-child(6) { animation-delay: 190ms; }
+  .hz:hover { border-color: #b5c9ba; transform: translateY(-1px); }
+  .hz.on { border: 2px solid #d4532b; background: #fff6f2; box-shadow: none; }
+  .hz.on:hover { border-color: #d4532b; }
+  .hz-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+  .hz-head > div { min-width: 0; }
+  .hz-name { font-weight: 700; font-size: 15px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .hz-read { color: var(--muted); font-size: 12px; line-height: 1.4; min-height: 2.8em; margin: 4px 0 0; }
+  .hz-flag {
+    display: inline-block; padding: 2px 7px; border-radius: 6px;
+    background: var(--restrict); color: white; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.05em; text-transform: uppercase;
+  }
+  .hz-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .hz-stat { background: #eef5f0; border-radius: 10px; padding: 8px 10px 9px; }
+  .hz-stat.risk { background: #e7f4eb; }
+  .ex-tag { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 650; }
+  .hz-stats b { display: block; margin: 2px 0 7px; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+  .hz-stat.is-zero b { color: #a3b3a8; }
+  .results.loading { pointer-events: none; }
+  .skel {
+    border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,0.72);
+    padding: 18px; margin-bottom: 16px; overflow: hidden;
+  }
+  .skel-line, .skel-block, .skel-chip {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #dce8e0 0%, #eef5f0 45%, #dce8e0 90%);
+    background-size: 220% 100%;
+    animation: shimmer 1.2s ease-in-out infinite;
+  }
+  .skel-line { height: 14px; margin-bottom: 10px; }
+  .skel-line.lg { height: 28px; width: 62%; }
+  .skel-line.md { width: 48%; }
+  .skel-line.sm { width: 34%; height: 11px; }
+  .skel-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .skel-block { height: 64px; border-radius: 10px; }
+  .skel-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .skel-chip { height: 26px; width: 88px; }
+  .skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+  .skel-card { border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.78); padding: 14px; }
+  .skel-card-top { display: flex; gap: 12px; margin-bottom: 14px; }
+  .skel-icon { width: 36px; height: 36px; border-radius: 10px; flex: 0 0 auto; }
+  .skel-card-copy { flex: 1; min-width: 0; }
+  .skel-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .skel-pair .skel-block { height: 56px; }
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+  @media (max-width: 980px) {
+    html, body { height: auto; }
+    header { height: auto; padding: 14px 18px; align-items: flex-start; flex-direction: column; }
+    .header-note { text-align: left; max-width: none; }
+    main { height: auto; grid-template-columns: 1fr; }
+    .inputs { border-right: 0; border-bottom: 1px solid var(--line); }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .skel-metrics { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0 1 14 0c0 3.5-3 7-7 10z"/><path d="M12 11v10"/><path d="M9 8c2 1 4 1 6 0"/></svg></span>
+    <div>
+      <h1>Agriculture assessment</h1>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end">
+    <nav style="display:flex;gap:8px" aria-label="Tools">
+      <a href="/" style="text-decoration:none;color:var(--ink);font-weight:600;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid #b7c8bb;background:#fff">Hazard score</a>
+      <a href="/irrigation" style="text-decoration:none;color:var(--ink);font-weight:600;font-size:13px;padding:8px 12px;border-radius:8px;border:1px solid transparent">Irrigation balance</a>
+    </nav>
+    <p class="header-note">Score crop and farm climate risk from weather and field conditions.</p>
+  </div>
+</header>
+<main>
+  <section class="col inputs">
+    <div class="pad">
+      <div class="sticky">
+        <div class="kicker">Component</div>
+        <select id="component" aria-label="Component"></select>
+        <p class="summary" id="summary"></p>
+        <div class="row">
+          <button type="button" class="primary" id="evaluate">Evaluate</button>
+          <button type="button" class="ghost" id="calm">Calm day</button>
+          <button type="button" class="ghost" id="severe">Severe day</button>
+          <button type="button" class="ghost" id="clear">Clear</button>
+        </div>
+      </div>
+      <div class="status-wrap" id="statusWrap" hidden><p class="status" id="status"></p></div>
+      <label class="field" id="cropWrap">Crop<select id="crop" data-key="crop"></select></label>
+      <label class="field" id="phaseWrap">Phase or state<select id="phase" data-key="phase"></select></label>
+      <label class="field" id="irrigationWrap">Irrigation method
+        <select id="irrigation" data-key="irrigation_method">
+          <option value="">Not specified</option>
+          <option value="sprinkler">Sprinkler</option>
+          <option value="pivot">Pivot</option>
+          <option value="drip">Drip</option>
+          <option value="subsurface">Subsurface</option>
+          <option value="surface">Surface</option>
+        </select>
+      </label>
+      <label class="field" id="commodityWrap">Stored commodity
+        <select id="commodity" data-key="commodity">
+          <option value="">Not specified</option>
+          <option value="wheat">Wheat</option>
+          <option value="maize">Maize</option>
+          <option value="rice">Rice</option>
+          <option value="sorghum">Sorghum</option>
+          <option value="sunflower">Sunflower</option>
+        </select>
+      </label>
+      <h2>Location</h2>
+      <div class="loc">
+        <label class="field">Latitude<input id="lat" type="number" step="any" value="31.52"></label>
+        <label class="field">Longitude<input id="lon" type="number" step="any" value="74.36"></label>
+        <button type="button" class="ghost" id="fetch">Fetch weather</button>
+      </div>
+      <h2 id="measureHeading">Weather and farm measurements</h2>
+      <div class="grid" id="numbers"></div>
+      <h2 id="flagHeading">Farm conditions</h2>
+      <div class="checks" id="flags"></div>
+    </div>
+  </section>
+  <section class="col pad results" id="output">
+    <div class="empty" id="placeholder">
+      <strong>Ready when you are</strong>
+      Choose a component, fetch weather or enter conditions, then evaluate.
+    </div>
+    <div id="run"></div>
+  </section>
+</main>
+<script>
+const NUMBERS = [
+  ["air_temp_c", "Maximum air temperature", "°C"],
+  ["tmin_c", "Night temperature", "°C"],
+  ["rh_pct", "Relative humidity", "%"],
+  ["rh_hours_above_90", "Hours at or above 90% RH", "h"],
+  ["dew_point_c", "Dew point", "°C"],
+  ["house_temp_c", "House temperature", "°C"],
+  ["greenhouse_temp_c", "Greenhouse temperature", "°C"],
+  ["wind_speed_kmh", "Wind speed", "km/h"],
+  ["wind_gust_kmh", "Wind gust", "km/h"],
+  ["rain_probability_pct", "Rain probability", "%"],
+  ["rain_rate_mm_h", "Rain rate", "mm/h"],
+  ["rain_24h_mm", "Rain, 24 h", "mm"],
+  ["visibility_m", "Visibility", "m"],
+  ["solar_mj_m2_day", "Solar radiation", "MJ/m²/day"],
+  ["uv_index", "UV index", ""],
+  ["spi", "SPI, latest monthly index", ""],
+  ["spei", "SPEI, latest monthly index", ""],
+  ["soil_saturation_pct", "Soil saturation", "%"],
+  ["available_water_fraction", "Available water", "fraction"],
+  ["water_supply_ratio", "Supply / demand", ""],
+  ["waterlogging_duration_h", "Waterlogging", "h"],
+  ["flood_depth_m", "Flood depth", "m"],
+  ["moving_floodwater_depth_m", "Moving floodwater", "m"],
+  ["grain_moisture_pct", "Grain moisture", "%"],
+  ["product_temperature_deviation_c", "Cold-store deviation", "°C"],
+  ["curing_setpoint_c", "Curing setpoint", "°C"],
+  ["verified_design_wind_kmh", "Verified design wind", "km/h"],
+  ["drainage_capacity_mm_day", "Drainage capacity", "mm/day"],
+  ["cultivar_chill_requirement", "Cultivar chill requirement", ""],
+  ["local_safe_winter_chill", "Local safe winter chill", ""],
+  ["leaf_wetness_hours", "Leaf wetness", "h"],
+  ["hours_above_33_7", "Hours above 33.7 °C", "h"],
+  ["fruit_surface_temp_c", "Apple peel / fruit surface temperature", "°C"]
+];
+const FLAGS = [
+  ["active_rain", "Rain is falling"],
+  ["harvest_active", "Harvest is active"],
+  ["animals_have_shade", "Animals have access to shade"],
+  ["uncontrolled_submergence", "Rice submergence is uncontrolled"],
+  ["floodwater_is_moving", "Floodwater is moving"],
+  ["long_term_storage", "Grain is in long-term storage"],
+  ["exposed_drying_or_harvest_product", "Product is drying in the open"],
+  ["power_failure", "Power has failed"],
+  ["backup_available", "Backup power is available"],
+  ["critical_load", "Poultry, cold store, or irrigation depends on this supply"],
+  ["cooling_ventilation_unavailable", "Greenhouse cooling or ventilation is unavailable"],
+  ["ventilation_or_power_failed", "Animal ventilation has failed"],
+  ["active_cooling", "Livestock cooling is running"],
+  ["age_strain_plan_acceptable", "Poultry age and strain plan accepts this heat"],
+  ["drinking_water_unavailable", "Drinking water is unavailable"],
+  ["livestock_housing_or_escape_route_flooded", "Livestock housing or escape route is flooded"],
+  ["animal_escape_route_blocked_by_flood", "Animal escape route is blocked"],
+  ["electrical_energized", "Electrical system is energized"],
+  ["electrical_water_contact", "Water is touching electrical equipment"],
+  ["electrical_pump_exposed_to_floodwater", "Irrigation pump electrics are flooded"],
+  ["greenhouse_electrical_water_contact", "Greenhouse electrics are wet"],
+  ["refrigeration_electrical_water_contact", "Refrigeration electrics are wet"],
+  ["floodwater_contacts_energized_building_systems", "Floodwater contacts energized building systems"],
+  ["floodwater_contact", "Floodwater has touched stored product"],
+  ["source_contaminated_or_unsafe", "Water source is unsafe"],
+  ["drainage_blocked", "Drainage is blocked"],
+  ["visible_soil_pumping", "Soil is pumping"],
+  ["field_traffic_causes_deep_rutting", "Traffic is cutting deep ruts"],
+  ["machinery_support_unstable", "Machinery support is unstable"],
+  ["active_erosion_or_gully_failure", "Erosion or gully failure is active"],
+  ["manufacturer_temperature_limit_exceeded", "Manufacturer temperature limit is exceeded"],
+  ["road_or_crossing_washed_out", "Road or crossing is washed out"],
+  ["structural_damage_observed", "Structural damage is visible"],
+  ["orchard_flood_reaches_graft_union", "Floodwater reaches the graft union"],
+  ["unsafe_orchard_access", "Orchard access is unsafe"],
+  ["sugarcane_waterlogging_tolerance_override", "Local sugarcane waterlogging tolerance is validated"],
+  ["regulated_agrochemical_storage_temperature_limit_exceeded", "Agrochemical label temperature is exceeded"]
+];
+const DISEASE = ["cool_cereals", "warm_cereals", "high_water", "vegetables", "pulses", "fiber", "fruit", "irrigation", "water_sources", "drainage", "soil", "livestock", "farm_buildings", "machinery", "farm_roads", "electricity", "greenhouse"];
+const SOIL_WATER = ["cool_cereals", "warm_cereals", "high_water", "vegetables", "pulses", "fiber", "fruit", "irrigation", "water_sources", "soil", "livestock", "animal_housing", "greenhouse"];
+const WATERLOG = ["cool_cereals", "warm_cereals", "high_water", "vegetables", "pulses", "fiber", "fruit"];
+const FLOOD_DEPTH = ["cool_cereals", "warm_cereals", "vegetables", "pulses", "fiber", "fruit", "irrigation", "water_sources", "drainage", "soil", "livestock", "poultry", "animal_housing", "farm_buildings", "machinery", "electricity", "seed_storage", "grain_storage", "cold_storage", "post_harvest", "greenhouse"];
+const ONLY = {
+  tmin_c: ["vegetables"],
+  rh_hours_above_90: DISEASE,
+  house_temp_c: ["poultry"],
+  greenhouse_temp_c: ["greenhouse"],
+  available_water_fraction: SOIL_WATER,
+  water_supply_ratio: ["high_water", "irrigation", "water_sources", "livestock"],
+  waterlogging_duration_h: WATERLOG,
+  flood_depth_m: FLOOD_DEPTH,
+  moving_floodwater_depth_m: ["farm_roads"],
+  grain_moisture_pct: ["grain_storage"],
+  product_temperature_deviation_c: ["cold_storage"],
+  curing_setpoint_c: ["fiber"],
+  verified_design_wind_kmh: ["farm_buildings", "electricity", "greenhouse"],
+  drainage_capacity_mm_day: ["drainage"],
+  cultivar_chill_requirement: ["fruit"],
+  local_safe_winter_chill: ["fruit"],
+  leaf_wetness_hours: ["vegetables", "fruit"],
+  hours_above_33_7: ["high_water"],
+  fruit_surface_temp_c: ["fruit"],
+  active_rain: [],
+  harvest_active: ["cool_cereals"],
+  animals_have_shade: ["livestock"],
+  uncontrolled_submergence: ["high_water"],
+  floodwater_is_moving: ["farm_roads"],
+  long_term_storage: ["grain_storage"],
+  exposed_drying_or_harvest_product: ["post_harvest"],
+  power_failure: ["poultry", "electricity", "grain_storage", "cold_storage"],
+  backup_available: ["cold_storage"],
+  critical_load: ["electricity"],
+  cooling_ventilation_unavailable: ["greenhouse"],
+  ventilation_or_power_failed: ["poultry", "animal_housing"],
+  active_cooling: ["livestock"],
+  age_strain_plan_acceptable: ["poultry"],
+  drinking_water_unavailable: ["livestock", "poultry"],
+  livestock_housing_or_escape_route_flooded: ["livestock"],
+  animal_escape_route_blocked_by_flood: ["animal_housing"],
+  electrical_energized: ["electricity"],
+  electrical_water_contact: ["electricity"],
+  electrical_pump_exposed_to_floodwater: ["irrigation"],
+  greenhouse_electrical_water_contact: ["greenhouse"],
+  refrigeration_electrical_water_contact: ["cold_storage"],
+  floodwater_contacts_energized_building_systems: ["farm_buildings"],
+  floodwater_contact: ["seed_storage", "grain_storage", "animal_housing", "post_harvest"],
+  source_contaminated_or_unsafe: ["water_sources"],
+  drainage_blocked: ["drainage"],
+  visible_soil_pumping: ["soil", "machinery"],
+  field_traffic_causes_deep_rutting: ["soil"],
+  machinery_support_unstable: ["machinery"],
+  active_erosion_or_gully_failure: ["soil"],
+  manufacturer_temperature_limit_exceeded: ["machinery"],
+  road_or_crossing_washed_out: ["farm_roads"],
+  structural_damage_observed: ["farm_buildings"],
+  orchard_flood_reaches_graft_union: ["fruit"],
+  unsafe_orchard_access: ["fruit"],
+  sugarcane_waterlogging_tolerance_override: ["high_water"],
+  regulated_agrochemical_storage_temperature_limit_exceeded: ["seed_storage"]
+};
+const HAZARD_LABEL = {
+  Heatwave: "Heatwave", ExtremeWind: "Extreme wind", WindGust: "Wind gust",
+  HeavyRainfall: "Heavy rainfall", Flooding: "Flooding", Humidity: "Humidity",
+  DewPoint: "Dew point", DustStorm: "Dust storm", SolarRadiation: "Solar radiation",
+  Drought: "Drought", SoilMoisture: "Soil moisture",
+  WaterSupply: "Water supply", NightTemperature: "Night temperature",
+  LeafWetness: "Leaf wetness", PowerFailure: "Power failure"
+};
+const HAZARD_ICON = {
+  Heatwave: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  ExtremeWind: '<path d="M4 8h11a3 3 0 1 0-3-3M4 12h14a3 3 0 1 1-3 3M4 16h8"/>',
+  WindGust: '<path d="M3 7h13a3.5 3.5 0 1 0-3.5-3.5M3 12h16a3.5 3.5 0 1 1-3.5 3.5M3 17h10"/>',
+  HeavyRainfall: '<path d="M8 10a4 4 0 0 1 7.5-1.8A3.5 3.5 0 0 1 17 16H8.5A3.5 3.5 0 0 1 8 10z"/><path d="M9 18l-1 2M12 18v2M15 18l1 2"/>',
+  Flooding: '<path d="M3 14c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5M3 18c1.5 0 1.5-1.5 3-1.5s1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5"/><path d="M7 6l2 4h6l2-4"/>',
+  Humidity: '<path d="M12 3c0 0-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/>',
+  DewPoint: '<path d="M12 4c0 0-5 6-5 9.5a5 5 0 0 0 10 0C17 10 12 4 12 4z"/><path d="M8 20h8"/>',
+  DustStorm: '<path d="M4 9h10a2.5 2.5 0 1 0-2.5-2.5M4 13h13a2.5 2.5 0 1 1-2.5 2.5M4 17h8"/><circle cx="18" cy="7" r="1"/><circle cx="20" cy="11" r="1"/><circle cx="17" cy="15" r="1"/>',
+  SolarRadiation: '<circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M4.2 4.2l1.8 1.8M18 18l1.8 1.8M3 12h2.5M18.5 12H21M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/>',
+  Drought: '<circle cx="12" cy="8" r="3"/><path d="M12 2v1.5M5.5 5.5l1 1M18.5 5.5l-1 1M4 14h16M6 17h12M8 20h8"/>',
+  SoilMoisture: '<path d="M4 14c2-4 5-6 8-6s6 2 8 6"/><path d="M8 14v4M12 12v6M16 14v4"/><path d="M3 20h18"/>',
+  WaterSupply: '<path d="M8 4h5v7l4 4v5H7v-5l1-1V4z"/><path d="M10 8h3"/>',
+  NightTemperature: '<path d="M15 3.5A7.5 7.5 0 1 0 20.5 13 6 6 0 0 1 15 3.5z"/>',
+  LeafWetness: '<path d="M5 13c0-5 5-9 12-9-1 7-5 12-12 12a4 4 0 0 1-2-1"/><path d="M9 14l2-2"/><circle cx="15" cy="9" r="1"/>',
+  PowerFailure: '<path d="M13 2L5 13h6l-1 9 8-11h-6l1-9z"/>'
+};
+function hazardIcon(name, className) {
+  const paths = HAZARD_ICON[name] || '<circle cx="12" cy="12" r="7"/>';
+  return `<span class="${className}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg></span>`;
+}
+const CALM = {
+  air_temp_c: 24, tmin_c: 14, rh_pct: 48, rh_hours_above_90: 0, dew_point_c: 12,
+  wind_speed_kmh: 12, wind_gust_kmh: 16, rain_24h_mm: 0, rain_rate_mm_h: 0,
+  visibility_m: 9000, solar_mj_m2_day: 16, spi: 0.2, spei: 0.1,
+  soil_saturation_pct: 42, available_water_fraction: 0.72,
+  water_supply_ratio: 1.05, waterlogging_duration_h: 0, flood_depth_m: 0
+};
+const SEVERE = {
+  air_temp_c: 41, tmin_c: 27, rh_pct: 92, rh_hours_above_90: 12, dew_point_c: 36,
+  house_temp_c: 36, greenhouse_temp_c: 34,
+  wind_speed_kmh: 62, wind_gust_kmh: 78, rain_probability_pct: 90,
+  rain_rate_mm_h: 18, rain_24h_mm: 110, visibility_m: 150, solar_mj_m2_day: 29,
+  spi: -2.2, spei: -2.3, soil_saturation_pct: 99, available_water_fraction: 0.12,
+  water_supply_ratio: 0.32, waterlogging_duration_h: 96,
+  flood_depth_m: 0.22, moving_floodwater_depth_m: 0.16, active_rain: true,
+  cooling_ventilation_unavailable: true
+};
+const numbersHost = document.getElementById("numbers");
+const flagsHost = document.getElementById("flags");
+NUMBERS.forEach(([key, label, unit]) => {
+  const wrap = document.createElement("label");
+  wrap.className = "field";
+  wrap.dataset.field = key;
+  wrap.innerHTML = `<span>${esc(label)}${unit ? " (" + esc(unit) + ")" : ""}</span>`;
+  const input = document.createElement("input");
+  input.type = "number";
+  input.step = "any";
+  input.dataset.key = key;
+  input.setAttribute("aria-label", label);
+  wrap.appendChild(input);
+  numbersHost.appendChild(wrap);
+});
+FLAGS.forEach(([key, label]) => {
+  const wrap = document.createElement("label");
+  wrap.dataset.field = key;
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.dataset.key = key;
+  wrap.appendChild(input);
+  wrap.appendChild(document.createTextNode(label));
+  flagsHost.appendChild(wrap);
+});
+let meta = { components: [] };
+let requestId = 0;
+let issueTime = "";
+const USE_LABEL = {
+  OPERATIONAL_0_72H: "0–72 h",
+  PLANNING_DAY_4_7: "Day 4–7",
+  OUTLOOK_DAY_8_15: "Day 8–15",
+  SEASONAL_OUTLOOK: "Seasonal"
+};
+
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+}
+function bandClass(decision) {
+  const text = String(decision || "");
+  if (text.startsWith("CRITICAL") || text.startsWith("STOP")) return "band-stop";
+  if (text.startsWith("MITIGATE") || text === "RESTRICT") return "band-restrict";
+  if (text.startsWith("CAUTION")) return "band-caution";
+  if (text === "MONITOR") return "band-monitor";
+  return "band-normal";
+}
+function currentComponent() {
+  return meta.components.find(item => item.id === document.getElementById("component").value) || meta.components[0];
+}
+function phasesFor(component, crop) {
+  const profiles = component.profiles || {};
+  if (crop && profiles[crop]) return profiles[crop];
+  if (profiles.default) return profiles.default;
+  return Object.values(profiles)[0] || [];
+}
+function fillSelect(select, options, selected) {
+  const previous = selected || select.value;
+  select.innerHTML = "";
+  options.forEach(optionData => {
+    const option = document.createElement("option");
+    option.value = optionData.id;
+    option.textContent = optionData.label;
+    select.appendChild(option);
+  });
+  if ([...select.options].some(option => option.value === previous)) select.value = previous;
+}
+function syncContext() {
+  const component = currentComponent();
+  document.getElementById("summary").textContent = String(component.summary || "").trim();
+  const cropWrap = document.getElementById("cropWrap");
+  const crop = document.getElementById("crop");
+  const phaseWrap = document.getElementById("phaseWrap");
+  const phase = document.getElementById("phase");
+  if (component.crops.length) {
+    cropWrap.hidden = false;
+    const options = component.crops.map(id => ({ id, label: id.replaceAll("_", " ") }));
+    const preferred = component.crops.includes(crop.value) ? crop.value : (component.reference_crop || component.crops[0]);
+    fillSelect(crop, options, preferred);
+  } else {
+    cropWrap.hidden = true;
+    crop.value = "";
+  }
+  const phases = phasesFor(component, crop.value);
+  phaseWrap.hidden = phases.length === 0;
+  fillSelect(phase, phases, phase.value);
+  const id = component.id;
+  const cropId = crop.value;
+  document.getElementById("irrigationWrap").hidden = id !== "irrigation";
+  document.getElementById("commodityWrap").hidden = id !== "grain_storage";
+  document.querySelectorAll("[data-field]").forEach(node => {
+    const allow = ONLY[node.dataset.field];
+    let show = !allow || allow.includes(id);
+    if (node.dataset.field === "curing_setpoint_c") show = id === "fiber" && cropId === "tobacco";
+    if (node.dataset.field === "sugarcane_waterlogging_tolerance_override") show = id === "high_water" && cropId === "sugarcane";
+    node.hidden = !show;
+  });
+  document.getElementById("flagHeading").hidden = ![...flagsHost.children].some(node => !node.hidden);
+}
+function collect() {
+  const values = {};
+  document.querySelectorAll("[data-key]").forEach(node => {
+    if (node.closest("[hidden]")) return;
+    if (node.type === "checkbox") values[node.dataset.key] = node.checked;
+    else if (node.value === "") values[node.dataset.key] = null;
+    else if (node.type === "number") values[node.dataset.key] = Number(node.value);
+    else values[node.dataset.key] = node.value;
+  });
+  return values;
+}
+function apply(values, {clearMissing = false} = {}) {
+  document.querySelectorAll("[data-key]").forEach(node => {
+    if (node.tagName === "SELECT" && ["crop", "phase", "irrigation_method", "commodity"].includes(node.dataset.key)) return;
+    const has = Object.prototype.hasOwnProperty.call(values, node.dataset.key);
+    if (node.type === "checkbox") node.checked = has ? Boolean(values[node.dataset.key]) : (clearMissing ? false : node.checked);
+    else if (has && values[node.dataset.key] !== null && values[node.dataset.key] !== undefined) node.value = values[node.dataset.key];
+    else if (clearMissing || has) node.value = "";
+  });
+}
+function renderRun(result) {
+  document.getElementById("placeholder").hidden = true;
+  const assessment = result.assessment || {};
+  const derived = result.derived || {};
+  const facts = [];
+  if (assessment.crop) facts.push(`${assessment.crop_assumed ? "Assumed crop" : "Crop"} ${assessment.crop}`);
+  if (assessment.phase_label) facts.push(assessment.phase_label);
+  if (derived.thi !== null && derived.thi !== undefined) facts.push(`THI ${derived.thi}`);
+  if (derived.dr_raw !== null && derived.dr_raw !== undefined) facts.push(`Dr/RAW ${derived.dr_raw}`);
+  const confidenceLabel = {
+    high: "High",
+    assumed_reference: "Crop assumed",
+    reference_screen: "Reference-crop estimate",
+    overall_group: "Group estimate",
+    model_screen: "General estimate",
+  };
+  facts.push(`Confidence ${confidenceLabel[assessment.confidence] || "General estimate"}`);
+  if (assessment.inputs_complete === false) {
+    const missing = (assessment.unavailable_hazards || []).slice(0, 4).map(name => HAZARD_LABEL[name] || name);
+    facts.push(missing.length ? `Incomplete inputs (${missing.join(", ")})` : "Incomplete inputs");
+  }
+  const workerNotes = (result.worker_safety_events || []).map(event => event.action).filter(Boolean);
+  const hazards = Object.entries(result.hazards || {}).filter(([, item]) => item.catalogue !== false);
+  const suscept = hazards.map(([name, item]) => `<div class="s-row"><span class="s-label">${hazardIcon(name, "s-icon")}<span>${esc(HAZARD_LABEL[name] || name)}</span></span><div class="s-track"><div class="s-fill" style="width:${Math.max(0, Math.min(100, item.susceptibility))}%"></div></div><span class="s-num">${esc(item.susceptibility)}</span></div>`).join("");
+  const primary = result.primary_trigger || {};
+  const entries = Object.entries(result.hazards || {});
+  const cards = entries.map(([name, item]) => {
+    const on = Number(item.display_risk) >= 20;
+    const unavailable = item.available === false;
+    const exposure = Number(item.exposure) || 0;
+    const risk = Number(item.display_risk) || 0;
+    return `<article class="hz${on ? " on" : ""}${unavailable ? " muted" : ""}"><div class="hz-head">${hazardIcon(name, "hz-icon ic-" + name)}<div><div class="hz-name"><span>${esc(HAZARD_LABEL[name] || name)}</span>${on ? '<span class="hz-flag">Triggered</span>' : ""}${unavailable ? '<span class="hz-flag">Unavailable</span>' : ""}</div><div class="hz-read">${esc(item.exposure_reading || "")}</div></div></div><div class="hz-stats"><div class="hz-stat"><span class="ex-tag">Exposure</span><b>${exposure.toFixed(2)}</b><div class="ex-track"><div class="ex-fill" style="width:${Math.max(0, Math.min(100, exposure))}%"></div></div></div><div class="hz-stat risk"><span class="ex-tag">Risk</span><b>${risk.toFixed(2)}</b><div class="ex-track"><div class="ex-fill risk" style="width:${Math.max(0, Math.min(100, risk))}%"></div></div></div></div></article>`;
+  }).join("");
+  const hazardBlock = entries.length
+    ? `<section class="ex-block"><div class="section-head"><h2>Exposure and risk</h2><span class="hint">${entries.length} hazard${entries.length === 1 ? "" : "s"}</span></div><div class="ex-grid">${cards}</div></section>`
+    : "";
+  const actionText = String(result.recommended_action || "");
+  const ranked = Object.entries(result.hazards || {})
+    .filter(([, item]) => Number(item.display_risk) >= 20)
+    .sort((a, b) => Number(b[1].display_risk) - Number(a[1].display_risk));
+  const STOP_HAZARDS = [
+    ["WIND-LIMIT", "Lodging wind", ["ExtremeWind"]],
+    ["GUST-LIMIT", "Damaging gust", ["WindGust"]],
+    ["waterlog", "Waterlogging", ["Flooding", "SoilMoisture"]],
+    ["heat", "Heat", ["Heatwave"]],
+    ["temperature", "Heat", ["Heatwave"]],
+    ["flood", "Flooding", ["Flooding"]],
+    ["humid", "Humidity", ["Humidity", "DewPoint"]],
+    ["uv", "UV", ["SolarRadiation"]],
+    ["power", "Power failure", ["PowerFailure"]],
+    ["visib", "Visibility", ["DustStorm"]],
+    ["drain", "Drainage", ["Flooding", "HeavyRainfall"]],
+    ["irrigat", "Water supply", ["WaterSupply", "Drought"]],
+    ["drink", "Drinking water", ["WaterSupply"]],
+  ];
+  function stopLabel(event) {
+    const id = String(event.rule_id || "");
+    const text = `${id} ${event.action || ""}`.toLowerCase();
+    if (id === "WIND-LIMIT") return ["Lodging wind", ["ExtremeWind"]];
+    if (id === "GUST-LIMIT") return ["Damaging gust", ["WindGust"]];
+    const match = STOP_HAZARDS.find(([word]) => word !== "WIND-LIMIT" && word !== "GUST-LIMIT" && text.includes(word));
+    return match ? [match[1], match[2]] : [null, []];
+  }
+  const stops = (result.hard_stop_events || []).filter(event => event.hard_stop);
+  const stopBits = [];
+  const stopHazards = [];
+  stops.forEach(event => {
+    const [label, hazards] = stopLabel(event);
+    if (label && !stopBits.includes(label)) stopBits.push(label);
+    hazards.forEach(name => { if (!stopHazards.includes(name)) stopHazards.push(name); });
+  });
+  const lead = stopHazards.length
+    ? stopHazards.filter(name => result.hazards && result.hazards[name]).map(name => [name, result.hazards[name]])
+    : ranked.slice(0, 3);
+  const cause = primary.type === "compound" && primary.mechanism
+    ? primary.mechanism
+    : (stopBits.join(" · ") || lead.map(([name]) => HAZARD_LABEL[name] || name).join(" · "));
+  const detail = lead
+    .filter(([, item]) => item && item.exposure_reading)
+    .map(([name, item]) => `<span class="detail-name">${esc(HAZARD_LABEL[name] || name)}</span> <span class="detail-read">${esc(item.exposure_reading)}</span>`)
+    .join(" · ");
+  const actionLines = actionText.split(/;\s+/).filter(Boolean).map(line => `<p>${esc(line)}</p>`).join("");
+  const factItems = facts.map(item => `<li>${esc(item)}</li>`).join("");
+  document.getElementById("run").innerHTML = `
+    <div class="result-hero ${bandClass(result.final_decision)}">
+      <div class="hero-top"><div><p class="decision">${esc(result.final_decision)}</p><div class="kicker">${esc(result.component_name)}</div></div><div class="score-num">${esc(result.final_score)}</div></div>
+      <div class="metrics">
+        <div class="metric"><span class="ex-tag">Background</span><b>${esc(result.background_score)}</b></div>
+        <div class="metric"><span class="ex-tag">Controlling</span><b>${esc(result.controlling_score)}</b></div>
+        <div class="metric"><span class="ex-tag">Composite</span><b>${esc(result.composite_score)}</b></div>
+        <div class="metric"><span class="ex-tag">Use</span><b style="font-size:14px">${esc(USE_LABEL[result.forecast_use] || result.forecast_use || "")}</b></div>
+      </div>
+      ${factItems ? `<ul class="facts">${factItems}</ul>` : ""}
+    </div>
+    <section class="action-card ${bandClass(result.final_decision)}"><div class="kicker">Action</div>${actionLines}${cause ? `<div class="trigger"><div class="kicker">Main trigger</div><p class="cause">${esc(cause)}</p>${detail ? `<p class="detail">${detail}</p>` : ""}</div>` : ""}</section>
+    ${hazardBlock}
+    ${workerNotes.length ? `<section class="action-card"><div class="kicker">Worker safety</div>${workerNotes.map(line => `<p>${esc(line)}</p>`).join("")}</section>` : ""}
+    <section class="suscept"><div class="section-head"><h2>Susceptibility</h2><span class="hint">How sensitive this crop is</span></div>${suscept}</section>`;
+  document.getElementById("output").scrollTop = 0;
+}
+function setStatus(text, failed = false) {
+  const wrap = document.getElementById("statusWrap");
+  const node = document.getElementById("status");
+  wrap.classList.toggle("is-error", Boolean(failed && text));
+  node.textContent = text || "";
+  wrap.hidden = !text;
+}
+function showSkeleton() {
+  const placeholder = document.getElementById("placeholder");
+  const run = document.getElementById("run");
+  const output = document.getElementById("output");
+  placeholder.hidden = true;
+  output.classList.add("loading");
+  const cards = Array.from({ length: 6 }, () => `
+    <div class="skel-card">
+      <div class="skel-card-top">
+        <div class="skel-line skel-icon"></div>
+        <div class="skel-card-copy">
+          <div class="skel-line md"></div>
+          <div class="skel-line sm"></div>
+        </div>
+      </div>
+      <div class="skel-pair"><div class="skel-block"></div><div class="skel-block"></div></div>
+    </div>`).join("");
+  run.innerHTML = `
+    <div class="skel" aria-hidden="true">
+      <div class="skel-line lg"></div>
+      <div class="skel-line sm"></div>
+      <div class="skel-metrics">
+        <div class="skel-block"></div><div class="skel-block"></div>
+        <div class="skel-block"></div><div class="skel-block"></div>
+      </div>
+      <div class="skel-chips">
+        <div class="skel-chip"></div><div class="skel-chip"></div>
+        <div class="skel-chip"></div><div class="skel-chip"></div>
+      </div>
+    </div>
+    <div class="skel" aria-hidden="true">
+      <div class="skel-line sm"></div>
+      <div class="skel-line md"></div>
+      <div class="skel-line" style="width:78%"></div>
+    </div>
+    <div class="skel-grid" aria-hidden="true">${cards}</div>`;
+  output.scrollTop = 0;
+}
+function hideSkeleton() {
+  document.getElementById("output").classList.remove("loading");
+}
+async function evaluate(options = {}) {
+  const keepStatus = options.keepStatus === true;
+  const button = document.getElementById("evaluate");
+  const id = ++requestId;
+  button.disabled = true;
+  showSkeleton();
+  if (!keepStatus) setStatus("");
+  try {
+    const res = await fetch("/api/evaluate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        component_id: document.getElementById("component").value,
+        values: collect(),
+        issue_time: issueTime
+      })
+    });
+    const data = await res.json();
+    if (id !== requestId) return;
+    if (!res.ok) {
+      setStatus(data.error || "Scoring failed", true);
+      document.getElementById("run").innerHTML = "";
+      document.getElementById("placeholder").hidden = false;
+      return;
+    }
+    const result = data.result || data;
+    renderRun(result);
+    const assessment = result.assessment || {};
+    if (!keepStatus && assessment.inputs_complete === false) {
+      setStatus("Some hazard inputs are missing. Unavailable hazards are not treated as safe.", true);
+    }
+  } catch (err) {
+    if (id === requestId) {
+      setStatus("The dashboard server is not responding.", true);
+      document.getElementById("run").innerHTML = "";
+      document.getElementById("placeholder").hidden = false;
+    }
+  } finally {
+    if (id === requestId) {
+      button.disabled = false;
+      hideSkeleton();
+    }
+  }
+}
+let droughtPollId = 0;
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function fillDroughtIndexes(latitude, longitude) {
+  const poll = ++droughtPollId;
+  setStatus("Weather ready. Loading SPI/SPEI in the background…");
+  for (let attempt = 0; attempt < 18; attempt++) {
+    if (poll !== droughtPollId) return;
+    try {
+      const res = await fetch("/api/fetch/drought", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          latitude: Number(latitude),
+          longitude: Number(longitude),
+          wait_seconds: attempt === 0 ? 8 : 3
+        })
+      });
+      const data = await res.json();
+      if (poll !== droughtPollId) return;
+      if (!res.ok) {
+        setStatus(data.error || "SPI/SPEI fetch failed", true);
+        return;
+      }
+      if (data.status === "ready") {
+        apply({
+          spi: data.values && data.values.spi,
+          spei: data.values && data.values.spei
+        }, { clearMissing: false });
+        const spiReady = data.values && data.values.spi != null;
+        const speiReady = data.values && data.values.spei != null;
+        if (spiReady || speiReady) {
+          setStatus(data.note || (spiReady && speiReady ? "SPI and SPEI loaded." : "Drought indexes partially loaded."));
+        } else {
+          setStatus(data.note || "SPI/SPEI unavailable", true);
+        }
+        await evaluate({ keepStatus: true });
+        return;
+      }
+      if (data.status === "unavailable" || data.status === "error") {
+        setStatus(data.note || data.error || "SPI/SPEI unavailable", true);
+        return;
+      }
+    } catch (err) {
+      if (poll !== droughtPollId) return;
+      setStatus("SPI/SPEI request failed.", true);
+      return;
+    }
+    await sleep(400);
+  }
+  if (poll === droughtPollId) setStatus("SPI/SPEI are still loading. Click Fetch weather again in a moment.", true);
+}
+
+async function fetchLocation() {
+  const button = document.getElementById("fetch");
+  const latitude = document.getElementById("lat").value;
+  const longitude = document.getElementById("lon").value;
+  if (latitude === "" || longitude === "") { setStatus("Enter a latitude and a longitude first.", true); return; }
+  droughtPollId += 1;
+  button.disabled = true;
+  showSkeleton();
+  setStatus("Fetching weather…");
+  try {
+    const res = await fetch("/api/fetch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ latitude: Number(latitude), longitude: Number(longitude) })
+    });
+    const data = await res.json();
+    if (!res.ok) { setStatus(data.error || "Fetch failed", true); hideSkeleton(); return; }
+    issueTime = (data.values && data.values.issue_time) || "";
+    apply(data.values || {}, { clearMissing: false });
+    const spiReady = data.values && data.values.spi != null;
+    const speiReady = data.values && data.values.spei != null;
+    const hasDrought = spiReady && speiReady;
+    const droughtPartial = Boolean(spiReady || speiReady);
+    setStatus(hasDrought ? (data.note || "Weather and drought indexes loaded.") : (data.note || ""));
+    await evaluate({ keepStatus: true });
+    if (data.drought_pending || (!droughtPartial && data.drought_status === "pending")) {
+      fillDroughtIndexes(latitude, longitude);
+    }
+  } catch (err) {
+    setStatus("The dashboard server is not responding.", true);
+    hideSkeleton();
+  } finally {
+    button.disabled = false;
+  }
+}
+document.getElementById("evaluate").addEventListener("click", evaluate);
+document.getElementById("fetch").addEventListener("click", fetchLocation);
+document.getElementById("calm").addEventListener("click", () => { issueTime = ""; apply(CALM, { clearMissing: true }); evaluate(); });
+document.getElementById("severe").addEventListener("click", () => { issueTime = ""; apply(SEVERE, { clearMissing: true }); evaluate(); });
+document.getElementById("clear").addEventListener("click", () => { issueTime = ""; apply({}, { clearMissing: true }); });
+document.getElementById("component").addEventListener("change", () => { syncContext(); if (document.getElementById("run").childElementCount) evaluate(); });
+document.getElementById("crop").addEventListener("change", () => { syncContext(); if (document.getElementById("run").childElementCount) evaluate(); });
+document.getElementById("phase").addEventListener("change", () => { if (document.getElementById("run").childElementCount) evaluate(); });
+
+(async function init() {
+  const res = await fetch("/api/bootstrap");
+  const data = await res.json();
+  const HIDDEN_GROUPS = new Set([
+    "Livestock and animal production",
+    "Farm infrastructure and equipment",
+  ]);
+  data.components = (data.components || []).filter(item => !HIDDEN_GROUPS.has(item.group));
+  meta = data;
+  const select = document.getElementById("component");
+  let group = "";
+  let groupEl = null;
+  data.components.forEach(item => {
+    if (item.group !== group) {
+      group = item.group;
+      groupEl = document.createElement("optgroup");
+      groupEl.label = group;
+      select.appendChild(groupEl);
+    }
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.name;
+    groupEl.appendChild(option);
+  });
+  select.value = "cool_cereals";
+  syncContext();
+  setStatus("Choose crop and phase, then Fetch weather or Evaluate.");
+})();
+</script>
+</body>
+</html>

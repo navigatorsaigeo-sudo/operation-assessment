@@ -1,0 +1,6 @@
+fetch_config.json
+local-receiver-*.json
+tests/
+trees/
+outputs/
+*.docx

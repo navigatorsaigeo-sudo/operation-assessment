@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Irrigation water assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #15231a;
+    --muted: #5f6f65;
+    --line: #d5e0d7;
+    --paper: #e8f0ea;
+    --accent: #1f7a45;
+    --accent-deep: #155c33;
+    --normal: #1f6b45;
+    --monitor: #8a6410;
+    --caution: #b25e0a;
+    --restrict: #c2410c;
+    --stop: #9f1d1d;
+    --shadow: 0 10px 28px rgba(21, 35, 26, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    color: var(--ink);
+    font: 14.5px/1.5 Outfit, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(1200px 480px at 12% -10%, rgba(47, 140, 78, 0.16), transparent 55%),
+      radial-gradient(900px 420px at 90% 0%, rgba(31, 92, 55, 0.10), transparent 50%),
+      linear-gradient(180deg, #f4faf5 0%, var(--paper) 42%, #e3ece5 100%);
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 0 24px; height: 68px; flex: 0 0 auto;
+    background: rgba(247, 251, 247, 0.88); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .mark {
+    width: 36px; height: 36px; border-radius: 10px; flex: 0 0 auto;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #2f9d58, var(--accent-deep)); color: #f7fbf7;
+  }
+  header h1 {
+    margin: 0; font-family: Sora, Outfit, sans-serif; font-size: 22px; font-weight: 700;
+    letter-spacing: -0.04em; line-height: 1.1;
+  }
+  .nav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .nav a {
+    text-decoration: none; color: var(--ink); font-weight: 600; font-size: 13px;
+    padding: 8px 12px; border-radius: 8px; border: 1px solid transparent;
+  }
+  .nav a:hover { background: rgba(31,122,69,0.08); }
+  .nav a.active { border-color: #b7c8bb; background: #fff; }
+  main {
+    flex: 1; min-height: 0;
+    display: grid; grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
+  }
+  .col { overflow: auto; min-height: 0; min-width: 0; }
+  .inputs {
+    border-right: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(247,251,247,0.96), rgba(238,246,240,0.94));
+  }
+  .pad { padding: 18px 20px 36px; }
+  .sticky {
+    position: sticky; top: 0; z-index: 2; margin: -18px -20px 18px; padding: 16px 20px 14px;
+    background: rgba(247, 251, 247, 0.94); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  .kicker {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); font-weight: 650; font-family: Sora, Outfit, sans-serif;
+  }
+  label.field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 10px; }
+  label.field input, select {
+    font: inherit; color: var(--ink); background: #fff;
+    border: 1px solid #c7d5cb; border-radius: 8px; padding: 9px 10px;
+  }
+  select { width: 100%; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    font: inherit; font-weight: 600; border: 1px solid var(--ink); background: var(--ink); color: #f7fbf7;
+    border-radius: 8px; padding: 9px 13px; cursor: pointer;
+  }
+  button.primary { background: var(--accent); border-color: var(--accent-deep); }
+  button.ghost { background: transparent; color: var(--ink); border-color: #b7c8bb; }
+  button:disabled { opacity: 0.55; cursor: wait; }
+  .loc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .summary { color: var(--muted); font-size: 13px; margin: 8px 0 12px; line-height: 1.45; }
+  .hint {
+    margin: 0 0 14px; padding: 10px 12px; border-radius: 8px; font-size: 13px; color: var(--muted);
+    background: rgba(31, 122, 69, 0.08); border: 1px solid rgba(31, 122, 69, 0.16);
+  }
+  .status-wrap {
+    margin: 0 0 14px; padding: 10px 12px; border-radius: 8px;
+    background: rgba(31, 122, 69, 0.08); border: 1px solid rgba(31, 122, 69, 0.16);
+  }
+  .status-wrap.is-error { background: rgba(159, 29, 29, 0.08); border-color: rgba(159, 29, 29, 0.18); }
+  .status { margin: 0; color: var(--muted); font-size: 13px; }
+  .status-wrap.is-error .status { color: var(--stop); }
+  .empty {
+    margin-top: 28px; padding: 28px 24px; border: 1px dashed #b9cbbd; border-radius: 16px;
+    background: rgba(255,255,255,0.45); color: var(--muted); max-width: 48ch;
+  }
+  .empty strong { display: block; color: var(--ink); font-family: Sora, Outfit, sans-serif; font-size: 18px; margin-bottom: 6px; }
+  .card {
+    border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,0.82);
+    padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+  }
+  .decision {
+    font-family: Sora, Outfit, sans-serif; font-size: 28px; font-weight: 700;
+    letter-spacing: -0.03em; margin: 4px 0 8px;
+  }
+  .band-normal { box-shadow: inset 5px 0 0 var(--normal), var(--shadow); }
+  .band-monitor { box-shadow: inset 5px 0 0 var(--monitor), var(--shadow); }
+  .band-caution { box-shadow: inset 5px 0 0 var(--caution), var(--shadow); }
+  .band-restrict { box-shadow: inset 5px 0 0 var(--restrict), var(--shadow); }
+  .band-stop { box-shadow: inset 5px 0 0 var(--stop), var(--shadow); }
+  .band-normal .decision { color: var(--normal); }
+  .band-monitor .decision { color: var(--monitor); }
+  .band-caution .decision { color: var(--caution); }
+  .band-restrict .decision { color: var(--restrict); }
+  .band-stop .decision { color: var(--stop); }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .metric {
+    padding: 10px 12px; border-radius: 10px; background: rgba(238,246,240,0.9); border: 1px solid var(--line);
+  }
+  .metric span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .metric strong { font-size: 18px; font-family: Sora, Outfit, sans-serif; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .pill-normal { background: rgba(31,107,69,0.12); color: var(--normal); }
+  .pill-monitor { background: rgba(138,100,16,0.14); color: var(--monitor); }
+  .pill-prepare { background: rgba(178,94,10,0.14); color: var(--caution); }
+  .pill-irrigate { background: rgba(194,65,12,0.14); color: var(--restrict); }
+  .pill-critical { background: rgba(159,29,29,0.14); color: var(--stop); }
+  .pill-excess { background: rgba(31,107,69,0.12); color: var(--normal); }
+  .disclaimer { font-size: 13px; color: var(--muted); margin: 0; }
+  @media (max-width: 980px) {
+    html, body { height: auto; }
+    header { height: auto; padding: 14px 18px; flex-direction: column; align-items: flex-start; }
+    main { grid-template-columns: 1fr; }
+    .inputs { border-right: 0; border-bottom: 1px solid var(--line); }
+    .metrics { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c4 5 7 8.2 7 11.2A7 7 0 0 1 5 14.2C5 11.2 8 8 12 3z"/></svg></span>
+    <div>
+      <h1>Irrigation water assessment</h1>
+    </div>
+  </div>
+  <nav class="nav" aria-label="Tools">
+    <a href="/">Hazard score</a>
+    <a class="active" href="/irrigation">Irrigation balance</a>
+  </nav>
+</header>
+<main>
+  <section class="col inputs">
+    <div class="pad">
+      <div class="sticky">
+        <div class="kicker">Crop water balance</div>
+        <div class="row">
+          <button type="button" class="primary" id="assess">Assess 14-day forecast</button>
+        </div>
+      </div>
+      <div class="status-wrap" id="statusWrap" hidden><p class="status" id="status"></p></div>
+      <label class="field">Crop
+        <select id="crop"></select>
+      </label>
+      <label class="field">Growth phase
+        <select id="phase"></select>
+      </label>
+      <label class="field">Soil texture
+        <select id="soil"></select>
+      </label>
+      <label class="field">Application efficiency
+        <input id="efficiency" type="number" min="0.3" max="0.95" step="0.05" value="0.70">
+      </label>
+      <label class="field">Measured available water (optional, 0–1)
+        <input id="measured" type="number" min="0" max="1" step="0.01" placeholder="Leave blank to use forecast">
+      </label>
+      <div class="kicker" style="margin: 18px 0 8px">Location</div>
+      <div class="loc">
+        <label class="field">Latitude<input id="lat" type="number" step="any" value="31.52"></label>
+        <label class="field">Longitude<input id="lon" type="number" step="any" value="74.36"></label>
+      </div>
+      <p class="summary" id="cropNote"></p>
+    </div>
+  </section>
+  <section class="col pad" id="output">
+    <div class="empty" id="placeholder">
+      Choose crop, phase and soil, then assess the 14-day rain and soil-moisture forecast for irrigation alerts.
+    </div>
+    <div id="run"></div>
+  </section>
+</main>
+<script>
+let meta = null;
+const LEVEL_BAND = {
+  NORMAL: "band-normal",
+  MONITOR: "band-monitor",
+  PREPARE: "band-caution",
+  IRRIGATE: "band-restrict",
+  CRITICAL: "band-stop",
+  EXCESS: "band-normal",
+};
+const LEVEL_PILL = {
+  NORMAL: "pill-normal",
+  MONITOR: "pill-monitor",
+  PREPARE: "pill-prepare",
+  IRRIGATE: "pill-irrigate",
+  CRITICAL: "pill-critical",
+  EXCESS: "pill-excess",
+};
+
+function setStatus(text, isError) {
+  const wrap = document.getElementById("statusWrap");
+  const status = document.getElementById("status");
+  if (!text) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  wrap.classList.toggle("is-error", !!isError);
+  status.textContent = text;
+}
+
+function syncCrop() {
+  const crop = meta.crops.find(item => item.id === document.getElementById("crop").value);
+  const phase = document.getElementById("phase");
+  phase.innerHTML = "";
+  (crop.phases || []).forEach(id => {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = id.replaceAll("_", " ");
+    phase.appendChild(option);
+  });
+  if ((crop.sensitive_phases || []).length) {
+    const preferred = crop.sensitive_phases.find(id => crop.phases.includes(id)) || crop.phases[0];
+    if (preferred) phase.value = preferred;
+  }
+  document.getElementById("cropNote").textContent =
+    `${crop.priority_note || ""} Evidence: ${crop.evidence || "n/a"}.` +
+    (crop.seasonal_etc_mm ? ` Indicative seasonal ETc ${crop.seasonal_etc_mm[0]}–${crop.seasonal_etc_mm[1]} mm.` : "");
+}
+
+function render(data) {
+  document.getElementById("placeholder").hidden = true;
+  const summary = data.summary || {};
+  const band = LEVEL_BAND[summary.level] || "band-monitor";
+  const days = data.days || [];
+  const rows = days.map(day => {
+    const alert = day.alert || {};
+    const pill = LEVEL_PILL[alert.level] || "pill-monitor";
+    return `<tr>
+      <td>${day.date || ""}</td>
+      <td>${day.etc_mm}</td>
+      <td>${day.rain_mm}</td>
+      <td>${day.effective_rain_mm}</td>
+      <td>${day.solar_mj_m2_day ?? "—"}</td>
+      <td>${day.uv_index_max ?? "—"}</td>
+      <td>${day.unmet_demand_mm}</td>
+      <td>${day.depletion_mm} / ${day.raw_mm}</td>
+      <td>${day.gross_irrigation_mm || "—"}</td>
+      <td><span class="pill ${pill}">${alert.level || ""}</span><div style="margin-top:4px;color:var(--muted)">${alert.title || ""}</div></td>
+    </tr>`;
+  }).join("");
+  document.getElementById("run").innerHTML = `
+    <div class="card ${band}">
+      <div class="kicker">${data.crop_label} · ${data.phase.replaceAll("_", " ")} · ${data.soil_moisture_source} soil water</div>
+      <div class="decision">${summary.title || summary.level || ""}</div>
+      <p>${summary.message || ""}</p>
+      <div class="metrics">
+        <div class="metric"><span>Kc</span><strong>${data.kc}</strong></div>
+        <div class="metric"><span>TAW</span><strong>${data.taw_mm} mm</strong></div>
+        <div class="metric"><span>RAW</span><strong>${data.raw_mm} mm</strong></div>
+        <div class="metric"><span>14-day gross</span><strong>${summary.total_gross_irrigation_mm || 0} mm</strong></div>
+      </div>
+    </div>
+    <div class="card" style="overflow:auto">
+      <div class="kicker">Fourteen-day balance</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th><th>ETc</th><th>Rain</th><th>Eff. rain</th>
+            <th>Solar</th><th>UV max</th>
+            <th>Unmet</th><th>Depletion / RAW</th><th>Gross irr.</th><th>Alert</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function assess() {
+  const button = document.getElementById("assess");
+  const latitude = document.getElementById("lat").value;
+  const longitude = document.getElementById("lon").value;
+  if (latitude === "" || longitude === "") {
+    setStatus("Enter a latitude and a longitude first.", true);
+    return;
+  }
+  button.disabled = true;
+  setStatus("Fetching 14-day rain, ET0 and soil-moisture forecast…");
+  try {
+    const measured = document.getElementById("measured").value;
+    const body = {
+      latitude: Number(latitude),
+      longitude: Number(longitude),
+      crop_id: document.getElementById("crop").value,
+      phase: document.getElementById("phase").value,
+      soil_id: document.getElementById("soil").value,
+      application_efficiency: Number(document.getElementById("efficiency").value),
+    };
+    if (measured !== "") body.measured_available_water_fraction = Number(measured);
+    const res = await fetch("/api/irrigation/assess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) { setStatus(data.error || "Assessment failed", true); return; }
+    setStatus("");
+    render(data);
+  } catch (err) {
+    setStatus("The dashboard server is not responding.", true);
+  } finally {
+    button.disabled = false;
+  }
+}
+
+(async function init() {
+  const res = await fetch("/api/irrigation/bootstrap");
+  meta = await res.json();
+  if (!res.ok) { setStatus(meta.error || "Bootstrap failed", true); return; }
+  const cropSelect = document.getElementById("crop");
+  meta.crops.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.label;
+    cropSelect.appendChild(option);
+  });
+  const soilSelect = document.getElementById("soil");
+  meta.soils.forEach(item => {
+    const option = document.createElement("option");
+    option.value = item.id;
+    option.textContent = item.label;
+    soilSelect.appendChild(option);
+  });
+  soilSelect.value = "loam";
+  cropSelect.value = "wheat";
+  document.getElementById("efficiency").value = meta.default_application_efficiency || 0.7;
+  syncCrop();
+  cropSelect.addEventListener("change", syncCrop);
+  document.getElementById("assess").addEventListener("click", assess);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+description: >
+  Replace screening defaults with farm, cultivar, or manufacturer values.
+  Crop lodging winds in rules.yaml stay in force for wheat, oats, maize, and
+  canola unless you change wind_limit_kmh here. A changed wind limit is enforced.
+  Do not put unverified design wind or drainage capacity here. Those must come
+  from the site (verified_design_wind_kmh, drainage_capacity_mm_day) or stay blank.
+components: {}

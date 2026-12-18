@@ -1,0 +1,7 @@
+{
+  "issue_time": "2026-10-26T06:00:00+05:00",
+  "irrigation_method": "sprinkler",
+  "critical_load": true,
+  "long_term_storage": true,
+  "commodity": "wheat"
+}

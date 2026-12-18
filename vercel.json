@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "app.py": {
+      "maxDuration": 60,
+      "includeFiles": "{rules.yaml,catalogue_susceptibility.json,component_overrides.yaml,irrigation_crops.yaml,solar_uv_rule_supplement.yaml,dashboard/**}",
+      "excludeFiles": "{tests/**,trees/**,outputs/**,**/*.docx,sample_forecast_15day.csv,fetch_config.json,local-receiver-*.json}"
+    }
+  }
+}

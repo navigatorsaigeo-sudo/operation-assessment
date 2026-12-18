@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.venv/
+.vercel/
+.env
+.env.local
+env
+fetch_config.json
+gee-service-account.json
+local-receiver-*.json
+*service-account*.json
+*credentials*.json
+outputs/
+.pytest_cache/
+*.zip

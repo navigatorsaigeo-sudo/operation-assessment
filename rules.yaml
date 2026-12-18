@@ -1,0 +1,3039 @@
+version: '1.0'
+groundwater_excluded: true
+decision_bands:
+- min: 0
+  max: 19.999
+  decision: NORMAL
+- min: 20
+  max: 39.999
+  decision: MONITOR
+- min: 40
+  max: 59.999
+  decision: CAUTION/PREPARE
+- min: 60
+  max: 79.999
+  decision: MITIGATE/RESTRICT
+- min: 80
+  max: 100
+  decision: CRITICAL/EMERGENCY
+interaction_lambdas:
+  moderate: 0.25
+  strong: 0.5
+  critical: 0.75
+composite_weights:
+  controlling: 0.7
+  background: 0.3
+global_scoring:
+  ambient_temp_c:
+    bands:
+    - score: 0
+      max: 29.999
+    - score: 25
+      min: 30
+      max: 34.999
+    - score: 50
+      min: 35
+      max: 39.999
+    - score: 75
+      min: 40
+      max: 44.999
+    - score: 100
+      min: 45
+    source: MODEL_DEFAULT local-climatology screen used when a crop cardinal threshold
+      must not be transferred.
+  storage_temp_c:
+    bands:
+    - score: 0
+      max: 24.999
+    - score: 25
+      min: 25
+      max: 29.999
+    - score: 50
+      min: 30
+      max: 34.999
+    - score: 75
+      min: 35
+      max: 39.999
+    - score: 100
+      min: 40
+    source: MODEL_DEFAULT warm-storage heat screen. Commodity and facility setpoints
+      override it.
+  thi:
+    bands:
+    - score: 0
+      max: 67.999
+    - score: 50
+      min: 68
+      max: 71.999
+    - score: 75
+      min: 72
+      max: 77.999
+    - score: 100
+      min: 78
+    source: WEB_VERIFIED S17 dairy THI screen. High-producing cows can be affected
+      from THI 68.
+  poultry_temp_c:
+    bands:
+    - score: 0
+      max: 24.999
+    - score: 50
+      min: 25
+      max: 29.999
+    - score: 75
+      min: 30
+      max: 34.999
+    - score: 100
+      min: 35
+    source: WEB_VERIFIED S18 adult/growing poultry screen. Age and strain setpoints
+      override it.
+  disease_rh_pct:
+    bands:
+    - score: 0
+      max: 69.999
+    - score: 25
+      min: 70
+      max: 79.999
+    - score: 50
+      min: 80
+      max: 89.999
+    - score: 100
+      min: 90
+    source: MODEL disease/leaf-wetness fallback. At or above 90% RH, duration sets
+      75 from 6 hours and 100 from 10 hours.
+  storage_rh_pct:
+    bands:
+    - score: 0
+      max: 64.999
+    - score: 25
+      min: 65
+      max: 69.999
+    - score: 75
+      min: 70
+      max: 84.999
+    - score: 100
+      min: 85
+    source: WEB_VERIFIED S19/S20. Below 65% RH is preferred; 65-70% is caution; 70%
+      and above is high risk.
+  poultry_rh_pct:
+    bands:
+    - score: 0
+      max: 59.999
+    - score: 25
+      min: 60
+      max: 69.999
+    - score: 50
+      min: 70
+      max: 79.999
+    - score: 75
+      min: 80
+      max: 89.999
+    - score: 100
+      min: 90
+    source: MODEL poultry humidity screen. RH above 80% adds heat and litter risk.
+  dew_spread_c:
+    bands:
+    - score: 100
+      max: 1
+    - score: 75
+      min: 1.000001
+      max: 2
+    - score: 50
+      min: 2.000001
+      max: 3
+    - score: 25
+      min: 3.000001
+      max: 5
+    - score: 0
+      min: 5.000001
+    source: Methodology dew-spread screen. Surface temperature at or below dew point
+      is direct condensation.
+  visibility_m:
+    bands:
+    - score: 100
+      max: 199.999
+    - score: 75
+      min: 200
+      max: 499.999
+    - score: 50
+      min: 500
+      max: 999.999
+    - score: 25
+      min: 1000
+      max: 4999.999
+    - score: 0
+      min: 5000
+    source: WEB_VERIFIED S21. Dust/sandstorm visibility is below 1000 m; below 200
+      m is the severe screen.
+  rain_24h_mm:
+    bands:
+    - score: 0
+      max: 9.999
+    - score: 25
+      min: 10
+      max: 19.999
+    - score: 50
+      min: 20
+      max: 49.999
+    - score: 75
+      min: 50
+      max: 99.999
+    - score: 100
+      min: 100
+    source: Climatic fallback. R10 is 10 mm/day and R20 is 20 mm/day. Local R95p/R99p
+      and hydraulic capacity override it.
+  waterlogging_h:
+    bands:
+    - score: 0
+      max: 0
+    - score: 25
+      min: 1.0e-06
+      max: 23.999
+    - score: 50
+      min: 24
+      max: 47.999
+    - score: 75
+      min: 48
+      max: 95.999
+    - score: 100
+      min: 96
+    source: Generic non-rice waterlogging screen. Crop evidence overrides it.
+  soil_saturation_pct:
+    bands:
+    - score: 0
+      max: 79.999
+    - score: 25
+      min: 80
+      max: 89.999
+    - score: 50
+      min: 90
+      max: 94.999
+    - score: 75
+      min: 95
+      max: 98.999
+    - score: 100
+      min: 99
+    source: MODEL_DEFAULT wet-soil screen. Measured trafficability overrides it.
+  dr_raw:
+    bands:
+    - score: 0
+      max: 0.75
+    - score: 25
+      min: 0.750001
+      max: 1
+    - score: 50
+      min: 1.000001
+      max: 1.25
+    - score: 75
+      min: 1.250001
+      max: 1.5
+    - score: 100
+      min: 1.500001
+    source: WEB_VERIFIED S02. Crop stress begins as root-zone depletion exceeds readily
+      available water.
+  water_supply_ratio:
+    bands:
+    - score: 100
+      max: 0.399999
+    - score: 75
+      min: 0.4
+      max: 0.599999
+    - score: 50
+      min: 0.6
+      max: 0.799999
+    - score: 25
+      min: 0.8
+      max: 0.999999
+    - score: 0
+      min: 1
+    source: WEB_VERIFIED S01 supply divided by validated demand.
+  solar_mj_m2_day:
+    bands:
+    - score: 0
+      max: 17.999
+    - score: 25
+      min: 18
+      max: 21.999
+    - score: 50
+      min: 22
+      max: 25.999
+    - score: 75
+      min: 26
+      max: 29.999
+    - score: 100
+      min: 30
+    source: MODEL_DEFAULT daily-solar screen. A local percentile replaces it.
+  solar_percentile:
+    bands:
+    - score: 0
+      max: 74.999
+    - score: 25
+      min: 75
+      max: 89.999
+    - score: 50
+      min: 90
+      max: 94.999
+    - score: 75
+      min: 95
+      max: 98.999
+    - score: 100
+      min: 99
+    source: Methodology local daily-solar percentile scale.
+  flood_depth_m:
+    bands:
+    - score: 0
+      max: 0
+    - score: 25
+      min: 1.0e-06
+      max: 0.049999
+    - score: 50
+      min: 0.05
+      max: 0.149999
+    - score: 75
+      min: 0.15
+      max: 0.299999
+    - score: 100
+      min: 0.3
+    source: MODEL_DEFAULT infrastructure flood-depth screen. Site design flood overrides
+      it.
+  road_flood_depth_m:
+    bands:
+    - score: 0
+      max: 0
+    - score: 25
+      min: 1.0e-06
+      max: 0.049999
+    - score: 50
+      min: 0.05
+      max: 0.099999
+    - score: 75
+      min: 0.1
+      max: 0.149999
+    - score: 100
+      min: 0.15
+    source: WEB_VERIFIED S28. 0.15 m of moving water is the no-drive screen.
+  night_temp_c:
+    bands:
+    - score: 0
+      max: 18
+    - score: 25
+      min: 18.000001
+      max: 20
+    - score: 50
+      min: 20.000001
+      max: 22
+    - score: 75
+      min: 22.000001
+      max: 24
+    - score: 100
+      min: 24.000001
+    source: WEB_VERIFIED S08. Tomato night temperature above 20 C is an adverse reproductive
+      screen.
+  leaf_wetness_h:
+    bands:
+    - score: 0
+      max: 1.999
+    - score: 25
+      min: 2
+      max: 5.999
+    - score: 50
+      min: 6
+      max: 9.999
+    - score: 75
+      min: 10
+      max: 13.999
+    - score: 100
+      min: 14
+    source: MODEL_DEFAULT leaf-wetness duration screen. A crop disease model overrides
+      it.
+  setpoint_deviation_c:
+    bands:
+    - score: 0
+      max: 1
+    - score: 25
+      min: 1.000001
+      max: 2
+    - score: 50
+      min: 2.000001
+      max: 5
+    - score: 75
+      min: 5.000001
+      max: 8
+    - score: 100
+      min: 8.000001
+    source: MODEL_DEFAULT setpoint deviation. A product or curing schedule replaces
+      it.
+components:
+  cool_cereals:
+    name: Cool-Season Cereals & Field Crops
+    group: Crop production
+    reference_crop: wheat
+    crops:
+    - wheat
+    - barley
+    - oats
+    summary: Wheat is the reference crop. Flowering heat, grain-filling heat, lodging
+      wind, and waterlogging duration are verified screens.
+    heat:
+      mode: crop_phase
+      crops:
+        wheat:
+          default:
+            t_on: 28
+            t_crit: 40
+          phases:
+            flowering:
+              t_on: 21
+              t_crit: 31
+            grain_filling:
+              t_on: 20.7
+              t_crit: 35.4
+    humidity_mode: disease
+    flood_mode: waterlogging
+    soil_mode: both
+    wind_limits_by_crop:
+      wheat:
+        wind_kmh: 59.4
+        gust_kmh: 68.3
+      oats:
+        wind_kmh: 54.4
+        gust_kmh: 62.6
+    limits:
+      wind_limit_kmh: 60
+      gust_limit_kmh: 69
+      raw_fraction: 0.5
+    limit_provenance:
+      wind_limit_kmh: WEB_VERIFIED S12 wheat lodging screening, 16.5 m/s (59.4 km/h)
+        at 10 m.
+      gust_limit_kmh: MODEL_DEFAULT gust screen is 1.15 times the 10 m lodging wind.
+        A measured gust limit replaces it.
+      oats_wind_kmh: WEB_VERIFIED S12 oat lodging screening, 15.1 m/s (54.4 km/h)
+        at 10 m.
+    compound_rules:
+    - id: R01-C01
+      hazards:
+      - Heatwave
+      - Drought
+      - SoilMoistureDry
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Reproductive heat with root-zone water deficit sharply increases
+        sterility and grain-filling loss.
+      dedupe_groups:
+      - &id001
+        - Drought
+        - SoilMoistureDry
+    - id: R01-C02
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Saturated soil plus ponding raises root hypoxia and lodging risk.
+    - id: R01-C03
+      hazards:
+      - ExtremeWind
+      - WindGust
+      - HeavyRainfall
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Wind plus a wet canopy and wet soil increases lodging.
+    - id: R01-C04
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: High humidity and condensation or leaf wetness increase disease-conducive
+        conditions.
+    context_rules:
+    - id: R01-H01
+      when:
+        all:
+        - - crop
+          - ==
+          - wheat
+        - - phase
+          - ==
+          - flowering
+        - - tmax_c
+          - '>='
+          - 31
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Stop work on this wheat and protect the flowering crop. The temperature has reached 31 C, which damages the anthers. Check grain set before you rely on this flowering."
+    - id: R01-H02
+      when:
+        all:
+        - - crop
+          - ==
+          - wheat
+        - - phase
+          - ==
+          - grain_filling
+        - - tmax_c
+          - '>='
+          - 35.4
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Protect the wheat during grain fill. The temperature has reached 35.4 C. Irrigate if water is available, and recheck grain fill before you lock in the harvest date."
+    - id: R01-H03
+      when:
+        all:
+        - - crop
+          - ==
+          - wheat
+        - - waterlogging_duration_h
+          - '>='
+          - 96
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the field and keep people and machines out. This wheat has been waterlogged for 96 hours, long enough to kill roots and lodge the crop. Inspect it before anyone goes back in."
+    - id: R01-H03B
+      when:
+        all:
+        - - waterlogging_duration_h
+          - '>='
+          - 72
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Restrict field work and inspect the crop. Waterlogging has lasted 72 hours. Heat, flowering, or grain fill makes the damage worse."
+    - id: R01-H04
+      when:
+        all:
+        - - harvest_active
+          - ==
+          - true
+        - - rain_rate_mm_h
+          - '>'
+          - 0
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Stop the harvest. Rain is falling. Check grain moisture before you start again."
+    companions: []
+    hard_limit_rules: []
+  warm_cereals:
+    name: Warm-Season Cereals
+    group: Crop production
+    reference_crop: maize
+    crops:
+    - maize
+    - sorghum
+    - millet
+    summary: Maize is the reference crop. Pollination heat, grain-filling heat, lodging
+      wind, and waterlogging duration are verified screens.
+    heat:
+      mode: crop_phase
+      crops:
+        maize:
+          default:
+            t_on: 32
+            t_crit: 42
+          phases:
+            tasseling_flowering:
+              t_on: 30
+              t_crit: 37
+            pollination:
+              t_on: 30
+              t_crit: 37
+            grain_filling:
+              t_on: 30
+              t_crit: 36
+    humidity_mode: disease
+    flood_mode: waterlogging
+    soil_mode: both
+    wind_limits_by_crop:
+      maize:
+        wind_kmh: 41.4
+        gust_kmh: 47.6
+    limits:
+      wind_limit_kmh: 60
+      gust_limit_kmh: 69
+      raw_fraction: 0.5
+    limit_provenance:
+      wind_limit_kmh: WEB_VERIFIED S12 maize lodging screening, 11.5 m/s (41.4 km/h).
+        Sorghum and millet need their own value.
+      gust_limit_kmh: MODEL_DEFAULT gust screen is 1.15 times the 10 m lodging wind.
+        A measured gust limit replaces it.
+    compound_rules:
+    - id: R02-C01
+      hazards:
+      - Heatwave
+      - Drought
+      - SoilMoistureDry
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Combined reproductive heat and water deficit threatens pollen viability
+        and kernel set.
+      dedupe_groups:
+      - *id001
+    - id: R02-C02
+      hazards:
+      - ExtremeWind
+      - WindGust
+      - HeavyRainfall
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: High wind and wet soil or canopy increase stalk and root lodging.
+    - id: R02-C03
+      hazards:
+      - Flooding
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Waterlogging plus saturation causes root hypoxia.
+    - id: R02-C04
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Persistent moisture increases foliar and ear disease pressure.
+    context_rules:
+    - id: R02-H01
+      when:
+        all:
+        - - crop
+          - ==
+          - maize
+        - - phase
+          - in
+          - - tasseling_flowering
+            - pollination
+            - flowering
+        - - tmax_c
+          - '>='
+          - 37
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Stop work and protect the maize. The temperature has reached 37 C during tasseling or pollination, which kills pollen. Do not count on a normal kernel set from this flowering."
+    - id: R02-H02
+      when:
+        all:
+        - - crop
+          - ==
+          - maize
+        - - phase
+          - in
+          - - tasseling_flowering
+            - pollination
+            - flowering
+        - - tmax_c
+          - '>='
+          - 35
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Irrigate if water is available and avoid any other stress. Maize at flowering is at or above 35 C, and kernel set falls quickly if the crop is also dry."
+    - id: R02-H03
+      when:
+        all:
+        - - crop
+          - ==
+          - maize
+        - - waterlogging_duration_h
+          - '>='
+          - 144
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the field and keep machines out. This maize has been waterlogged for 6 days, long enough for severe root damage. Inspect the plants before you resume work."
+    - id: R02-H03B
+      when:
+        all:
+        - - crop
+          - ==
+          - maize
+        - - waterlogging_duration_h
+          - '>='
+          - 72
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Restrict field work and inspect the maize. Waterlogging has lasted 72 hours. Seedlings and young plants are the most easily killed."
+    - id: R02-H03C
+      when:
+        all:
+        - - crop
+          - ==
+          - maize
+        - - waterlogging_duration_h
+          - '>='
+          - 48
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Open the drains now. Maize has been waterlogged for 48 hours, and another day puts it in the damaging range."
+    companions: []
+    hard_limit_rules: []
+  high_water:
+    name: High-Water-Requirement Crops
+    group: Crop production
+    reference_crop: rice
+    crops:
+    - rice
+    - sugarcane
+    summary: Rice and sugarcane use separate phase profiles. Normal paddy ponding
+      is not scored as flooding.
+    heat:
+      mode: crop_phase
+      crops:
+        rice:
+          default:
+            t_on: 32
+            t_crit: 42
+          phases:
+            flowering:
+              t_on: 30
+              t_crit: 35
+    humidity_mode: disease
+    flood_mode: high_water
+    soil_mode: both
+    companions:
+    - WaterSupply
+    wind_limits_by_crop: {}
+    limits:
+      wind_limit_kmh: 60
+      gust_limit_kmh: 69
+      raw_fraction: 0.5
+    limit_provenance:
+      wind_limit_kmh: MODEL_DEFAULT tall-canopy wind screen. Rice and sugarcane lodging
+        limits are cultivar specific.
+      flooding: WEB_VERIFIED S07/S16. Normal paddy ponding is excluded. Sugarcane
+        damage after 14 days is genotype and site dependent.
+    compound_rules:
+    - id: R03-C01
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: High humidity can worsen rice flowering heat sterility.
+    - id: R03-C02
+      hazards:
+      - Drought
+      - SoilMoistureDry
+      - WaterSupply
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Demand exceeds available irrigation and root-zone reserves.
+      dedupe_groups:
+      - *id001
+    - id: R03-C03
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      - SoilMoistureWet
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Rice paddy ponding may be normal. Uncontrolled submergence and sugarcane
+        waterlogging are damaging.
+    - id: R03-C04
+      hazards:
+      - WindGust
+      - HeavyRainfall
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Lodging risk increases in tall rice and sugarcane canopies.
+    context_rules:
+    - id: R03-H01
+      when:
+        all:
+        - - crop
+          - ==
+          - rice
+        - - phase
+          - ==
+          - flowering
+        - - tmax_c
+          - '>='
+          - 35
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Protect the flowering rice. The temperature has reached 35 C, which sterilises spikelets. Do not expect a normal grain set on heads that are flowering now."
+    - id: R03-H02
+      when:
+        all:
+        - - crop
+          - ==
+          - rice
+        - - phase
+          - ==
+          - flowering
+        - - tmax_c
+          - '>='
+          - 33.7
+        - - hours_above_33_7
+          - '>='
+          - 1
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Protect the flowering rice. About 33.7 C for an hour can sterilise spikelets. The daily maximum is counted as that hour unless you enter the hours spent above 33.7 C. Cool or mist the canopy if you can."
+    - id: R03-H03
+      when:
+        all:
+        - - crop
+          - ==
+          - sugarcane
+        - - waterlogging_duration_d
+          - '>'
+          - 14
+        - - sugarcane_waterlogging_tolerance_override
+          - '!='
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the cane. Standing water or saturated soil has lasted more than 14 days. Resume only if this field is known to tolerate a longer flood."
+    - id: R03-H04
+      when:
+        all:
+        - - critical_water_phase
+          - ==
+          - true
+        - - water_supply_ratio
+          - <
+          - 0.4
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Irrigate this crop ahead of the others. Supply is under 40% of demand during its most sensitive growth stage."
+    hard_limit_rules: []
+  vegetables:
+    name: Vegetables & Short-Cycle Horticultural Crops
+    group: Crop production
+    reference_crop: tomato
+    crops:
+    - tomato
+    - potato
+    - onion
+    - chili
+    - leafy_vegetables
+    summary: Tomato and potato are the reference crops. Other vegetables keep the
+      phase susceptibility but do not inherit those temperature thresholds.
+    heat:
+      mode: crop_phase
+      crops:
+        tomato:
+          default:
+            t_on: 30
+            t_crit: 38
+          phases:
+            flowering:
+              t_on: 30
+              t_crit: 35
+            tuber_bulb_fruit_development:
+              t_on: 30
+              t_crit: 35
+        potato:
+          default:
+            t_on: 24
+            t_crit: 34
+          phases:
+            tuber_bulb_fruit_development:
+              t_on: 22
+              t_crit: 30
+    humidity_mode: disease
+    flood_mode: waterlogging
+    soil_mode: both
+    companions:
+    - NightTemperature
+    - LeafWetness
+    limits:
+      wind_limit_kmh: 50
+      gust_limit_kmh: 58
+      raw_fraction: 0.4
+    limit_provenance:
+      wind_limit_kmh: MODEL_DEFAULT vegetable canopy screen. Crop support and cultivar
+        override it.
+      heat: WEB_VERIFIED S08 tomato and S09 potato.
+    compound_rules:
+    - id: R04-C01
+      hazards:
+      - Heatwave
+      - NightTemperature
+      - SoilMoistureDry
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Reproductive or tuber heat plus water stress reduces fruit and tuber
+        set.
+    - id: R04-C02
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Rapid root-zone hypoxia and disease pressure.
+    - id: R04-C03
+      hazards:
+      - Humidity
+      - DewPoint
+      - LeafWetness
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Moist canopy conditions increase disease risk. A crop disease model
+        should override this screen.
+    - id: R04-C04
+      hazards:
+      - Heatwave
+      - SolarRadiation
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Sunscald and canopy temperature risk.
+    context_rules:
+    - id: R04-H01
+      when:
+        all:
+        - - crop
+          - ==
+          - tomato
+        - - phase
+          - in
+          - - flowering
+            - fruit_set
+            - tuber_bulb_fruit_development
+        - - tmax_c
+          - '>='
+          - 35
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Cool the tomato and do not let it dry out. Flowering or fruit set has reached 35 C, which stops fruit from setting."
+    - id: R04-H02
+      when:
+        all:
+        - - crop
+          - ==
+          - tomato
+        - - phase
+          - in
+          - - flowering
+            - fruit_set
+            - tuber_bulb_fruit_development
+        - - tmax_c
+          - '>='
+          - 32
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Keep the tomato cool and do not add water stress. Flowering or fruit set is at or above 32 C, which drops fruit set."
+    - id: R04-H02B
+      when:
+        all:
+        - - crop
+          - ==
+          - tomato
+        - - phase
+          - in
+          - - flowering
+            - fruit_set
+            - tuber_bulb_fruit_development
+        - - tmax_c
+          - '>='
+          - 30
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Prepare shade or cooling. Tomato fruit set starts to fall once the temperature is above 30 C."
+    - id: R04-H03
+      when:
+        all:
+        - - crop
+          - ==
+          - potato
+        - - phase
+          - in
+          - - tuber_initiation
+            - tuber_bulking
+            - tuber_bulb_fruit_development
+        - - tmax_c
+          - '>='
+          - 30
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Protect the potato tubers from heat. The temperature has reached 30 C, which stops tuber growth. Cool the canopy and keep the soil moist if water is available."
+    - id: R04-H03B
+      when:
+        all:
+        - - crop
+          - ==
+          - potato
+        - - phase
+          - in
+          - - tuber_initiation
+            - tuber_bulking
+            - tuber_bulb_fruit_development
+        - - tmax_c
+          - '>='
+          - 25
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Keep the potato watered if supply allows. Tuber initiation or bulking is at or above 25 C, and a dry soil makes the heat damage worse."
+    - id: R04-H04
+      when:
+        all:
+        - - crop
+          - in
+          - - tomato
+            - potato
+        - - waterlogging_duration_h
+          - '>='
+          - 72
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the field and keep machines out. Tomato or potato roots have been waterlogged for 72 hours. Resume only if this variety is known to tolerate a longer flood."
+    - id: R04-H04B
+      when:
+        all:
+        - - crop
+          - in
+          - - tomato
+            - potato
+        - - waterlogging_duration_h
+          - '>='
+          - 48
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Restrict field work and inspect the roots. Tomato or potato waterlogging has lasted 48 hours."
+    - id: R04-H04C
+      when:
+        all:
+        - - crop
+          - in
+          - - tomato
+            - potato
+        - - waterlogging_duration_h
+          - '>='
+          - 24
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Open the drains. Tomato or potato waterlogging has lasted 24 hours."
+    hard_limit_rules: []
+    wind_limits_by_crop: {}
+  pulses:
+    name: Pulses, Legumes & Oilseeds
+    group: Crop production
+    reference_crop: chickpea
+    crops:
+    - chickpea
+    - lentil
+    - soybean
+    - canola
+    - mung_bean
+    - pea
+    - mustard
+    - sunflower
+    summary: Chickpea, lentil, soybean, and canola supply the verified screens. Other
+      species keep phase susceptibility only.
+    heat:
+      mode: crop_phase
+      crops:
+        chickpea:
+          default:
+            t_on: 30
+            t_crit: 40
+          phases:
+            flowering:
+              t_on: 30
+              t_crit: 35
+            pod_seed_development:
+              t_on: 30
+              t_crit: 35
+        lentil:
+          default:
+            t_on: 32
+            t_crit: 42
+          phases:
+            flowering:
+              t_on: 32
+              t_crit: 40
+            pod_seed_development:
+              t_on: 32
+              t_crit: 40
+            seed_filling:
+              t_on: 32
+              t_crit: 40
+    humidity_mode: disease
+    flood_mode: waterlogging
+    soil_mode: both
+    wind_limits_by_crop:
+      canola:
+        wind_kmh: 53.3
+        gust_kmh: 61.3
+    limits:
+      wind_limit_kmh: 60
+      gust_limit_kmh: 69
+      raw_fraction: 0.5
+    limit_provenance:
+      wind_limit_kmh: WEB_VERIFIED S12 oilseed-rape lodging screening, 14.8 m/s (53.3
+        km/h).
+      heat: WEB_VERIFIED S10 chickpea and lentil. Soybean flooding is S14.
+    compound_rules:
+    - id: R05-C01
+      hazards:
+      - Heatwave
+      - Drought
+      - SoilMoistureDry
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Reproductive heat and water deficit reduce pod and seed set.
+      dedupe_groups:
+      - *id001
+    - id: R05-C02
+      hazards:
+      - Flooding
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Saturation suppresses root function and nodulation.
+    - id: R05-C03
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: High canopy moisture increases disease risk.
+    - id: R05-C04
+      hazards:
+      - WindGust
+      - HeavyRainfall
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Lodging and pod-shatter risk increase in susceptible crops.
+    context_rules:
+    - id: R05-H01
+      when:
+        all:
+        - - crop
+          - ==
+          - chickpea
+        - - phase
+          - in
+          - - flowering
+            - pod_development
+            - pod_seed_development
+        - - tmax_c
+          - '>='
+          - 35
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Protect the chickpea and do not add water stress. Flowering or pod fill has reached 35 C. Do not expect a full pod set from flowers that are open now."
+    - id: R05-H02
+      when:
+        all:
+        - - crop
+          - ==
+          - soybean
+        - - waterlogging_duration_h
+          - '>='
+          - 144
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the field and keep machines out. This soybean crop has been waterlogged for 6 days, long enough to kill roots and stop nodulation. Inspect the plants before you resume."
+    - id: R05-H02B
+      when:
+        all:
+        - - crop
+          - ==
+          - soybean
+        - - waterlogging_duration_h
+          - '>='
+          - 96
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Restrict field work and inspect the soybeans. Waterlogging has lasted 4 days."
+    - id: R05-H02C
+      when:
+        all:
+        - - crop
+          - ==
+          - soybean
+        - - waterlogging_duration_h
+          - '>='
+          - 48
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Open the drains if water is still standing. This soybean field has been waterlogged for about 48 hours, which is as long as many crops can tolerate."
+    - id: R05-H03
+      when:
+        all:
+        - - crop
+          - ==
+          - lentil
+        - - phase
+          - in
+          - - reproductive
+            - flowering
+            - pod_seed_development
+            - seed_filling
+        - - tmax_c
+          - '>='
+          - 40
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Protect the lentil. The temperature during flowering or pod fill has reached 40 C. Flowers and pods that are open now can fail."
+    - id: R05-H03B
+      when:
+        all:
+        - - crop
+          - ==
+          - lentil
+        - - phase
+          - in
+          - - reproductive
+            - flowering
+            - pod_seed_development
+            - seed_filling
+        - - tmax_c
+          - '>='
+          - 38
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Irrigate the lentil if water is available and avoid other stress. Flowering or pod fill is at or above 38 C."
+    - id: R05-H03C
+      when:
+        all:
+        - - crop
+          - ==
+          - lentil
+        - - phase
+          - in
+          - - reproductive
+            - flowering
+            - pod_seed_development
+            - seed_filling
+        - - tmax_c
+          - '>='
+          - 35
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Prepare irrigation or cooling. Lentil flowering or pod fill is at or above 35 C."
+    companions: []
+    hard_limit_rules: []
+  fiber:
+    name: Fiber & Industrial Crops
+    group: Crop production
+    reference_crop: cotton
+    crops:
+    - cotton
+    - tobacco
+    summary: Cotton heat and waterlogging are phase specific. Tobacco curing follows
+      the barn setpoint rather than a universal temperature.
+    heat:
+      mode: crop_phase
+      crops:
+        cotton:
+          default:
+            t_on: 32
+            t_crit: 42
+          phases:
+            flowering:
+              t_on: 29
+              t_crit: 40
+            boll_development:
+              t_on: 29
+              t_crit: 40
+    humidity_mode: disease
+    flood_mode: waterlogging
+    soil_mode: both
+    limits:
+      wind_limit_kmh: 55
+      gust_limit_kmh: 63
+      raw_fraction: 0.5
+    limit_provenance:
+      wind_limit_kmh: MODEL_DEFAULT fiber-crop wind screen.
+      heat: WEB_VERIFIED S11 cotton and S15 cotton waterlogging. Tobacco curing is
+        DESIGN.
+    compound_rules:
+    - id: R06-C01
+      hazards:
+      - Heatwave
+      - SoilMoistureDry
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Heat and water deficit raise square and boll shedding.
+    - id: R06-C02
+      hazards:
+      - Heatwave
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Compound heat and waterlogging can exceed either stress alone.
+    - id: R06-C03
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Field saturation and boll or leaf disease risk.
+    - id: R06-C04
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Persistent humidity affects disease and tobacco curing.
+    context_rules:
+    - id: R06-H01
+      when:
+        all:
+        - - crop
+          - ==
+          - cotton
+        - - phase
+          - ==
+          - flowering
+        - - waterlogging_duration_h
+          - '>='
+          - 48
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the flowering cotton. About 2 days of waterlogging is enough to shed flowers and young bolls, and this field has reached that."
+    - id: R06-H02
+      when:
+        all:
+        - - crop
+          - ==
+          - cotton
+        - - phase
+          - ==
+          - squaring
+        - - waterlogging_duration_h
+          - '>='
+          - 96
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the cotton. Waterlogging during squaring has reached about 4 days, which sheds squares. Inspect the fruiting branches before you resume."
+    - id: R06-H03
+      when:
+        all:
+        - - crop
+          - ==
+          - cotton
+        - - phase
+          - in
+          - - flowering
+            - boll_development
+        - - tmax_c
+          - '>='
+          - 40
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Protect the cotton and keep it watered if supply allows. Flowering or boll fill has reached 40 C."
+    - id: R06-H03B
+      when:
+        all:
+        - - crop
+          - ==
+          - cotton
+        - - phase
+          - in
+          - - flowering
+            - boll_development
+        - - tmax_c
+          - '>='
+          - 35
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Do not let the cotton dry out. Boll retention falls sharply above about 35 C, and this crop is in that range."
+    - id: R06-H03C
+      when:
+        all:
+        - - crop
+          - ==
+          - cotton
+        - - phase
+          - in
+          - - flowering
+            - boll_development
+        - - tmax_c
+          - '>='
+          - 32
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Prepare irrigation or cooling. Cotton fruiting efficiency starts to fall between about 29 and 32 C."
+    - id: R06-H04
+      when:
+        all:
+        - - crop
+          - ==
+          - tobacco
+        - - phase
+          - ==
+          - curing
+        - - setpoint_deviation_c
+          - '>'
+          - 5
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Correct the barn temperature now. It is more than 5 C off the curing setpoint, which ruins the cure. Do not leave the barn on this setting."
+    - id: R06-H04B
+      when:
+        all:
+        - - crop
+          - ==
+          - tobacco
+        - - phase
+          - ==
+          - curing
+        - - setpoint_deviation_c
+          - '>'
+          - 2
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Adjust the barn. The curing temperature is more than 2 C off the setpoint."
+    companions: []
+    hard_limit_rules: []
+    wind_limits_by_crop: {}
+  fruit:
+    name: Fruit & Orchard Crops
+    group: Crop production
+    reference_crop: null
+    crops:
+    - mango
+    - citrus
+    - apple
+    - peach
+    - date
+    summary: Orchard heat, wind, and rootstock flood tolerance are cultivar specific.
+      Chill suitability and access hazards are direct rules.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: waterlogging
+    soil_mode: both
+    companions:
+    - LeafWetness
+    limits:
+      wind_limit_kmh: 60
+      gust_limit_kmh: 69
+      raw_fraction: 0.5
+    limit_provenance:
+      wind_limit_kmh: CONFIG orchard, trellis, and fruit-load wind limit is required.
+        60 km/h is only a model screen.
+      heat: CONFIG species and cultivar heat threshold, or the local 95th/99th maximum-temperature
+        percentile.
+      chill: WEB_VERIFIED S25 Safe Winter Chill.
+    compound_rules:
+    - id: R07-C01
+      hazards:
+      - Heatwave
+      - Drought
+      - SoilMoistureDry
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Fruit set, fruit sizing, and sunburn risk increase under combined
+        stress.
+      dedupe_groups:
+      - *id001
+    - id: R07-C02
+      hazards:
+      - WindGust
+      - HeavyRainfall
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Fruit drop, branch damage, and trellis damage.
+    - id: R07-C03
+      hazards:
+      - Humidity
+      - DewPoint
+      - LeafWetness
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Fungal disease risk during bloom and fruit development.
+    - id: R07-C04
+      hazards:
+      - Heatwave
+      - SolarRadiation
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Sunburn and fruit-surface heating.
+    context_rules:
+    - id: R07-H01
+      when:
+        all:
+        - - chill_requirement_exceeds_safe_winter_chill
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Do not treat this site as suitable for this cultivar. Its chill requirement is higher than the safe winter chill recorded here. Use a lower-chill cultivar or another site."
+    - id: R07-H02
+      when:
+        any:
+        - - orchard_flood_reaches_graft_union
+          - ==
+          - true
+        - - unsafe_orchard_access
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Keep people out of the orchard. Floodwater has reached the graft or the trunk, or the access is unsafe. Do not enter until the water drops and the access has been checked."
+    - id: R07-H03
+      when:
+        all:
+        - - waterlogging_duration_h
+          - '>='
+          - 168
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Drain the orchard and keep machines out. Roots have been saturated for 7 days. Check the trees before you resume, and use a shorter limit if this rootstock is sensitive to wet feet."
+    - id: R07-H03B
+      when:
+        all:
+        - - waterlogging_duration_h
+          - '>='
+          - 72
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Restrict orchard traffic and inspect the roots. The root zone has been saturated for 72 hours."
+    - id: R07-H03C
+      when:
+        all:
+        - - waterlogging_duration_h
+          - '>='
+          - 24
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Open the drains. The orchard root zone has been saturated for 24 hours."
+    hard_limit_rules: []
+    wind_limits_by_crop: {}
+  irrigation:
+    name: Irrigation Systems
+    group: Farm water and irrigation
+    summary: Sprinkler wind, supply ratio, root-zone depletion, and flooded electrical
+      plant are the controlling screens.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: both
+    companions:
+    - WaterSupply
+    limits:
+      wind_limit_kmh: 60
+      gust_limit_kmh: 69
+      raw_fraction: 0.5
+    limit_provenance:
+      sprinkler_wind: WEB_VERIFIED S22. Wind above 3.5 m/s is not a standard sprinkler
+        condition. Drip and subsurface systems are outside this rule.
+      supply: WEB_VERIFIED S01/S02.
+    compound_rules:
+    - id: R08-C01
+      hazards:
+      - Drought
+      - SoilMoistureDry
+      - Heatwave
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: High atmospheric demand plus root-zone deficit sharply increases
+        irrigation requirement.
+      dedupe_groups:
+      - *id001
+    - id: R08-C02
+      hazards:
+      - ExtremeWind
+      - Drought
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Wind increases evaporative loss and degrades sprinkler uniformity.
+    - id: R08-C03
+      hazards:
+      - HeavyRainfall
+      - SoilMoistureWet
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Wet soil plus forecast rain creates over-irrigation and waterlogging
+        risk.
+    - id: R08-C04
+      hazards:
+      - Flooding
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Saturation plus inundation requires irrigation shutdown.
+    context_rules:
+    - id: R08-H01
+      when:
+        all:
+        - - irrigation_method
+          - ==
+          - sprinkler
+        - - wind_speed_m_s
+          - '>'
+          - 3.5
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: Restrict sprinkler operation above 3.5 m/s. Shift timing or method.
+        Drip and subsurface systems are outside this rule.
+    - id: R08-H01B
+      when:
+        all:
+        - - irrigation_method
+          - ==
+          - sprinkler
+        - - wind_speed_m_s
+          - '>='
+          - 5
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: Stop sprinkler application at or above 5.0 m/s.
+    - id: R08-H02
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.4
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Stop non-essential irrigation. Supply is below 40% of demand. Give water only to the most sensitive fields."
+    - id: R08-H02B
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.6
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Cut demand back. Supply is below 60% of what the crop needs. Water the most sensitive growth stages first."
+    - id: R08-H02C
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.8
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Line up extra water or a shorter irrigation set. Supply is below 80% of demand."
+    - id: R08-H03
+      when:
+        all:
+        - - electrical_pump_exposed_to_floodwater
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Critical: isolate flooded pump electrics before use.'
+    - id: R08-H04
+      when:
+        all:
+        - - dr_raw
+          - '>'
+          - 1
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: Root-zone depletion exceeds readily available water. Schedule irrigation
+        where supply allows.
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  water_sources:
+    name: Agricultural Water Sources
+    group: Farm water and irrigation
+    summary: Supply ratio, drought class, and source safety control this component.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: both
+    companions:
+    - WaterSupply
+    limits:
+      wind_limit_kmh: 80
+      gust_limit_kmh: 92
+    limit_provenance:
+      supply: WEB_VERIFIED S01.
+      drought: WEB_VERIFIED S04.
+    compound_rules:
+    - id: R09-C02
+      hazards:
+      - Heatwave
+      - Drought
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Demand rises while supply declines.
+    - id: R09-C03
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Surface-water sources may face turbidity, contamination, and access
+        disruption.
+    - id: R09-C04
+      hazards:
+      - Drought
+      - WaterSupply
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Meteorological drought combined with a shortfall against validated
+        demand constrains reliable supply.
+    context_rules:
+    - id: R09-H01
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.4
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Restrict use of this source. Verified supply is below 40% of demand."
+    - id: R09-H01B
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.6
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: 'Restrict allocation: supply is below 60% of validated demand.'
+    - id: R09-H01C
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.8
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: 'Prepare: supply is below 80% of validated demand.'
+    - id: R09-H01D
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 1
+      decision: MONITOR
+      hard_stop: false
+      action: "Watch the supply. Available water is below demand. Recheck before you commit to a full irrigation."
+    - id: R09-H02
+      when:
+        all:
+        - - source_contaminated_or_unsafe
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: Stop use of the affected source until it is cleared.
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  drainage:
+    name: Farm Drainage Systems
+    group: Farm water and irrigation
+    summary: Hydraulic capacity controls drainage. No universal millimetres-per-hour
+      capacity is assigned.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: wet
+    limits:
+      wind_limit_kmh: 80
+      gust_limit_kmh: 92
+    limit_provenance:
+      drainage_capacity_mm_day: DESIGN_REQUIRED site hydraulic capacity. Rainfall
+        divided by that capacity is the loading ratio.
+      rain: WEB_VERIFIED S03 R10 and R20 are climatic markers, not a drainage capacity.
+    compound_rules:
+    - id: R10-C01
+      hazards:
+      - HeavyRainfall
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Wet soil reduces storage and infiltration and increases runoff.
+    - id: R10-C02
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Hydraulic loading plus inundation indicates drainage exceedance.
+    - id: R10-C04
+      hazards:
+      - HeavyRainfall
+      - SoilMoistureWet
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Rain, saturation, and inundation create a critical drainage state.
+    context_rules:
+    - id: R10-H01
+      when:
+        all:
+        - - inflow_capacity_ratio
+          - '>='
+          - 1
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "The drains cannot take this inflow. Forecast runoff has reached the drainage capacity. Clear outlets and keep extra water out of the field."
+    - id: R10-H02
+      when:
+        all:
+        - - drainage_blocked
+          - ==
+          - true
+        - - heavy_rain_forecast
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Critical: clear the blocked drain before the rainfall event where it
+        is safe to do so.'
+    - id: R10-H03
+      when:
+        all:
+        - - soil_saturation_pct
+          - '>='
+          - 99
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Keep machines off this ground. The soil is at or above 99% saturation, so it cannot take traffic or more water. Clear the drains."
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  soil:
+    name: Agricultural Soil and Land
+    group: Soil and land
+    summary: Dry depletion, wet trafficability, and wind erosion are scored together.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: both
+    limits:
+      wind_limit_kmh: 50
+      gust_limit_kmh: 58
+      raw_fraction: 0.5
+    limit_provenance:
+      wind_limit_kmh: MODEL_DEFAULT bare-soil erosion screen.
+      soil: WEB_VERIFIED S02 and S21, plus the model wetness screen.
+    compound_rules:
+    - id: R11-C01
+      hazards:
+      - Drought
+      - SoilMoistureDry
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Meteorological drought plus root-zone depletion increases desiccation
+        and crop stress.
+      dedupe_groups:
+      - *id001
+    - id: R11-C02
+      hazards:
+      - ExtremeWind
+      - DustStorm
+      - Drought
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Dry bare soil plus wind creates erosion and dust risk.
+    - id: R11-C03
+      hazards:
+      - HeavyRainfall
+      - SoilMoistureWet
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Saturation plus rainfall raises erosion, compaction, and waterlogging.
+    context_rules:
+    - id: R11-H01
+      when:
+        any:
+        - - visible_soil_pumping
+          - ==
+          - true
+        - - field_traffic_causes_deep_rutting
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Stop heavy traffic: the soil is pumping or field traffic is cutting
+        deep ruts.'
+    - id: R11-H02
+      when:
+        all:
+        - - active_erosion_or_gully_failure
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: Suspend exposed operations and implement erosion controls.
+    - id: R11-H03
+      when:
+        all:
+        - - soil_saturation_pct
+          - '>='
+          - 95
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: 'Restrict traffic: relative saturation is at or above 95%. At or above
+        99%, or visible pumping, treat the field as critical.'
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  livestock:
+    name: Livestock Production
+    group: Livestock and animal production
+    summary: Dairy heat uses THI and overrides the simple heat-plus-humidity pair.
+      Drinking water and flood access are hard stops.
+    heat:
+      mode: thi
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: both
+    companions:
+    - WaterSupply
+    limits:
+      wind_limit_kmh: 70
+      gust_limit_kmh: 80
+    limit_provenance:
+      thi: WEB_VERIFIED S17.
+      water: WEB_VERIFIED S01. Animal drinking water has priority.
+    compound_rules:
+    - id: R12-C01
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: THI captures combined heat and humidity and replaces the simple pair
+        score when THI is available.
+      score_mode: thi_override
+    - id: R12-C02
+      hazards:
+      - Heatwave
+      - SolarRadiation
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Direct radiation increases heat load, especially without shade.
+    - id: R12-C03
+      hazards:
+      - Drought
+      - WaterSupply
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Drought reduces drinking and forage water while demand rises.
+    - id: R12-C04
+      hazards:
+      - Flooding
+      - HeavyRainfall
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Inundation threatens animals, housing, feed, and access.
+    - id: R12-C05
+      hazards:
+      - DustStorm
+      - ExtremeWind
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Respiratory stress and loss of visibility or control.
+    context_rules:
+    - id: R12-H01
+      when:
+        all:
+        - - thi
+          - '>='
+          - 78
+        - - cooling_or_water_maintained
+          - '!='
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Cool the animals now and make sure they can drink. The temperature-humidity index is 78 or above, and cooling or drinking water is not confirmed."
+    - id: R12-H02
+      when:
+        all:
+        - - livestock_housing_or_escape_route_flooded
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: Move animals to safe ground. Housing or an escape route is inundated.
+    - id: R12-H03
+      when:
+        all:
+        - - drinking_water_unavailable
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Critical: livestock drinking water is unavailable.'
+    - id: R12-H04
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.4
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Save water for the animals. Supply is below 40% of livestock demand. Stop other uses until drinking water is secure."
+    - id: R12-H04B
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.6
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Cut non-essential water use and protect the animals drinking supply."
+    - id: R12-H04C
+      when:
+        all:
+        - - water_supply_ratio
+          - <
+          - 0.8
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Arrange more water. Livestock supply is below 80% of demand."
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  poultry:
+    name: Poultry Production
+    group: Livestock and animal production
+    summary: Adult house-temperature bands are a fallback. Brooding and young-bird
+      setpoints, ventilation, and drinking water override them.
+    heat:
+      mode: poultry
+    humidity_mode: poultry
+    flood_mode: infrastructure
+    soil_mode: wet
+    companions:
+    - PowerFailure
+    limits:
+      wind_limit_kmh: 70
+      gust_limit_kmh: 80
+    limit_provenance:
+      house_temp_c: WEB_VERIFIED S18 adult/growing screen. Age and strain setpoints
+        override it.
+    compound_rules:
+    - id: R13-C01
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: High humidity reduces evaporative cooling.
+    - id: R13-C02
+      hazards:
+      - Heatwave
+      - PowerFailure
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Cooling or ventilation failure during heat can rapidly become fatal.
+    - id: R13-C03
+      hazards:
+      - DustStorm
+      - Humidity
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Particulates plus damp litter and air raise respiratory burden.
+    - id: R13-C04
+      hazards:
+      - Flooding
+      - HeavyRainfall
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Housing access, litter, and electrical systems may fail.
+    context_rules:
+    - id: R13-H01
+      when:
+        all:
+        - - house_temp_c
+          - '>='
+          - 35
+        - - age_strain_plan_acceptable
+          - '!='
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Cool the poultry house now. House temperature is at or above 35 C. Keep normal management only if the plan for this age and strain says that temperature is acceptable."
+    - id: R13-H02
+      when:
+        all:
+        - - heat_condition_active
+          - ==
+          - true
+        - - ventilation_or_power_failed
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Restore ventilation or emergency power immediately. The house is hot and the fans or the power have failed. Do not leave birds without airflow."
+    - id: R13-H03
+      when:
+        all:
+        - - drinking_water_unavailable
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Restore drinking water immediately. The birds have no water."
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  animal_housing:
+    name: Animal Housing & Feed Systems
+    group: Livestock and animal production
+    summary: Housing heat follows the animal THI screen. Feed moisture and flood contamination
+      are separate hard rules.
+    heat:
+      mode: thi
+    humidity_mode: storage
+    flood_mode: infrastructure
+    soil_mode: both
+    limits:
+      wind_limit_kmh: 90
+      gust_limit_kmh: 104
+    limit_provenance:
+      wind_limit_kmh: DESIGN_REQUIRED. Ratio scoring uses the model screen until verified_design_wind_kmh
+        is supplied. The hard stop uses only the verified value.
+      feed_rh: WEB_VERIFIED S19/S20. Commodity moisture is preferred.
+    compound_rules:
+    - id: R14-C01
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Indoor heat stress and ventilation load.
+      score_mode: thi_override
+    - id: R14-C02
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Condensation raises mould, corrosion, and litter risk.
+    - id: R14-C03
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Water ingress threatens feed, animals, and utilities.
+    - id: R14-C04
+      hazards:
+      - DustStorm
+      - ExtremeWind
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Air quality and building-envelope stress.
+    context_rules:
+    - id: R14-H01
+      when:
+        all:
+        - - ventilation_or_power_failed
+          - ==
+          - true
+        - - heat_condition_active
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Restore ventilation now. The building is hot and the required airflow has failed. Do not leave animals in it."
+    - id: R14-H02
+      when:
+        all:
+        - - feed_floodwater_contact
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Isolate or discard the wet feed. Floodwater has touched it. Do not feed it until it has been checked."
+    - id: R14-H03
+      when:
+        all:
+        - - animal_escape_route_blocked_by_flood
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Move the animals. Floodwater is blocking their escape route."
+    - id: R14-H04
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 70
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Cover the feed or dehumidify the store. Humidity is at or above 70%, which is high enough for mould."
+    - id: R14-H04B
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 65
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Dry the store or cover the feed. Humidity is at or above 65%, where feed starts to take on moisture."
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  farm_buildings:
+    name: Farm Buildings & Structures
+    group: Farm infrastructure and equipment
+    summary: Wind and flood hard stops require the verified design value or an observed
+      failure. The numeric wind screen is not a code limit.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: wet
+    limits:
+      wind_limit_kmh: 100
+      gust_limit_kmh: 115
+    limit_provenance:
+      wind_limit_kmh: DESIGN_REQUIRED. Ratio scoring uses the model screen until verified_design_wind_kmh
+        is supplied. The hard stop uses only the verified value.
+    compound_rules:
+    - id: R15-C01
+      hazards:
+      - ExtremeWind
+      - WindGust
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Combined pressure and dynamic loading.
+    - id: R15-C02
+      hazards:
+      - HeavyRainfall
+      - ExtremeWind
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Wind-driven rain and envelope leakage.
+    - id: R15-C03
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Water ingress and foundation or access risk.
+    - id: R15-C04
+      hazards:
+      - Heatwave
+      - SolarRadiation
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Indoor thermal load increases.
+    context_rules:
+    - id: R15-H01
+      when:
+        all:
+        - - design_wind_exceeded
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Keep people out of the building. Forecast wind has reached the design wind this structure was checked for. Inspect it before anyone goes back in."
+    - id: R15-H02
+      when:
+        all:
+        - - structural_damage_observed
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Keep people out until the structure is inspected. Damage is visible after wind or flood."
+    - id: R15-H03
+      when:
+        all:
+        - - floodwater_contacts_energized_building_systems
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Shut off power to the building. Floodwater is touching live electrical equipment. Do not enter until it is isolated and inspected."
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  machinery:
+    name: Farm Machinery & Equipment
+    group: Farm infrastructure and equipment
+    summary: Trafficability, visibility, and the manufacturer temperature limit control
+      machinery. Soil bearing measurements override the saturation screen.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: wet
+    limits:
+      wind_limit_kmh: 70
+      gust_limit_kmh: 80
+      machine_safe_visibility_m: 200
+    limit_provenance:
+      machine_safe_visibility_m: MODEL_DEFAULT severe-dust screen at 200 m. The machine
+        manual overrides it.
+      heat: MANUFACTURER operating temperature governs. No universal machinery heat
+        limit is applied.
+      soil: MODEL saturation screen. Cone index or bearing capacity overrides it.
+    compound_rules:
+    - id: R16-C01
+      hazards:
+      - HeavyRainfall
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Wet soils reduce traction and increase compaction.
+    - id: R16-C02
+      hazards:
+      - ExtremeWind
+      - DustStorm
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Visibility and control degradation.
+    - id: R16-C03
+      hazards:
+      - Heatwave
+      - DustStorm
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Cooling-system loading and air-filter blockage.
+    - id: R16-C04
+      hazards:
+      - Flooding
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Inundated or weak ground creates bogging and rollover risk.
+    hard_limit_rules:
+    - variable: visibility_m
+      op: <
+      limit_key: machine_safe_visibility_m
+      decision: CRITICAL/EMERGENCY
+      reason: Stop the machine. Visibility is below the limit for safe operation.
+    context_rules:
+    - id: R16-H01
+      when:
+        any:
+        - - visible_soil_pumping
+          - ==
+          - true
+        - - machinery_support_unstable
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Stop field traffic: the soil is pumping or machinery support is unstable.'
+    - id: R16-H03
+      when:
+        all:
+        - - manufacturer_temperature_limit_exceeded
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Stop the machine and let it cool. It is above the manufacturer operating-temperature limit. Do not keep working it."
+    - id: R16-H04
+      when:
+        all:
+        - - soil_saturation_pct
+          - '>='
+          - 99
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Stop field traffic. Soil saturation is at or above 99%, so a machine can bog or roll."
+    - id: R16-H04B
+      when:
+        all:
+        - - soil_saturation_pct
+          - '>='
+          - 95
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: 'Restrict field traffic: relative saturation is at or above 95%.'
+    companions: []
+    crops: []
+    wind_limits_by_crop: {}
+  farm_roads:
+    name: Farm Roads & Access Infrastructure
+    group: Farm infrastructure and equipment
+    summary: Moving floodwater of 0.15 m closes access. Unsealed-road saturation and
+      visibility add further stops.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: road
+    soil_mode: wet
+    limits:
+      wind_limit_kmh: 80
+      gust_limit_kmh: 92
+      required_safe_driving_visibility_m: 200
+    limit_provenance:
+      moving_floodwater_depth_m: WEB_VERIFIED S28. Never drive through flooded roads.
+      required_safe_driving_visibility_m: MODEL_DEFAULT severe-dust driving screen
+        at 200 m.
+      soil: MODEL unsealed-road saturation screen. Surfacing and bearing capacity
+        override it.
+    compound_rules:
+    - id: R17-C01
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Runoff overwhelms crossings and drainage.
+    - id: R17-C02
+      hazards:
+      - HeavyRainfall
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Unsealed roads lose bearing capacity.
+    - id: R17-C03
+      hazards:
+      - ExtremeWind
+      - DustStorm
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Visibility loss affects vehicle safety.
+    - id: R17-C04
+      hazards:
+      - Flooding
+      - SoilMoistureWet
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: A saturated subgrade plus inundation causes failure.
+    hard_limit_rules:
+    - variable: visibility_m
+      op: <
+      limit_key: required_safe_driving_visibility_m
+      decision: CRITICAL/EMERGENCY
+      reason: Close the affected road. Visibility is below the safe driving limit.
+    context_rules:
+    - id: R17-H01
+      when:
+        all:
+        - - moving_floodwater_depth_m
+          - '>='
+          - 0.15
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Close access: moving floodwater is at or above 0.15 m.'
+    - id: R17-H02
+      when:
+        all:
+        - - road_or_crossing_washed_out
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: Close the road or crossing. It is washed out.
+    - id: R17-H04
+      when:
+        all:
+        - - soil_saturation_pct
+          - '>='
+          - 99
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Close the unsealed road to heavy traffic. Saturation is at or above 99%, or the surface is pumping. It will rut or fail under a load."
+    - id: R17-H04B
+      when:
+        all:
+        - - soil_saturation_pct
+          - '>='
+          - 95
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: Restrict heavy traffic on unsealed roads at or above 95% saturation.
+    companions: []
+    crops: []
+    wind_limits_by_crop: {}
+  electricity:
+    name: Farm Electricity & Power Systems
+    group: Farm infrastructure and equipment
+    summary: Energized equipment in water, loss of a critical load, and verified design
+      wind are hard stops.
+    heat:
+      mode: ambient
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: wet
+    limits:
+      wind_limit_kmh: 100
+      gust_limit_kmh: 115
+    limit_provenance:
+      wind_limit_kmh: DESIGN_REQUIRED. Ratio scoring uses the model screen until verified_design_wind_kmh
+        is supplied. The hard stop uses only the verified value.
+      heat: MANUFACTURER thermal rating. No universal ambient limit is applied as
+        a hard stop.
+    compound_rules:
+    - id: R18-C01
+      hazards:
+      - ExtremeWind
+      - WindGust
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Line, pole, and solar-array structural loading.
+    - id: R18-C02
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Water ingress and electrical isolation risk.
+    - id: R18-C03
+      hazards:
+      - Heatwave
+      - SolarRadiation
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Equipment thermal loading.
+    - id: R18-C04
+      hazards:
+      - DustStorm
+      - Humidity
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Contamination plus moisture increases tracking and fouling risk.
+    context_rules:
+    - id: R18-H01
+      when:
+        all:
+        - - electrical_water_contact
+          - ==
+          - true
+        - - electrical_energized
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Isolate the equipment and stay clear. Live equipment is in contact with water."
+    - id: R18-H02
+      when:
+        all:
+        - - power_failure
+          - ==
+          - true
+        - - critical_load
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Restore power or switch to backup now. Poultry, cold storage, or irrigation has lost power."
+    - id: R18-H03
+      when:
+        all:
+        - - design_wind_exceeded
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Stay clear of lines, poles, and arrays. Forecast wind is above the design wind they were checked for. Inspect them before you re-energize."
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  seed_storage:
+    name: Seed & Agricultural Input Storage
+    group: Storage and post-harvest
+    summary: Seed and agrochemical lots are lost on flood contact. Humidity bands
+      are the storage regime, not the crop-disease regime.
+    heat:
+      mode: storage
+    humidity_mode: storage
+    flood_mode: infrastructure
+    soil_mode: wet
+    limits:
+      wind_limit_kmh: 80
+      gust_limit_kmh: 92
+    limit_provenance:
+      rh_pct: WEB_VERIFIED S19/S20. Seed equilibrium moisture overrides the generic
+        RH band.
+      flood: MODEL any floodwater contact is critical for the affected lot.
+    compound_rules:
+    - id: R19-C01
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Condensation increases mould and packaging damage.
+    - id: R19-C02
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Water ingress threatens inventory.
+    - id: R19-C03
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Warm humid storage accelerates deterioration.
+    context_rules:
+    - id: R19-H01
+      when:
+        all:
+        - - stored_seed_or_input_floodwater_contact
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Isolate the affected seed or input stock and check it for contamination before you use it or sell it."
+    - id: R19-H02
+      when:
+        all:
+        - - regulated_agrochemical_storage_temperature_limit_exceeded
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Move the product or correct the store temperature. A storage limit printed on the product label has been exceeded."
+    - id: R19-H03
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 70
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Dry the seed or dehumidify the store. Humidity is at or above 70%, which is high enough for seed and grain to take on moisture."
+    - id: R19-H03B
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 65
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Dry or dehumidify the store. Humidity is between 65 and 70%, where seed and grain start to take on moisture."
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  grain_storage:
+    name: Crop / Grain Storage
+    group: Storage and post-harvest
+    summary: Long-term moisture limits differ by commodity. Flood contact and warm
+      humid air are the other controlling hazards.
+    heat:
+      mode: storage
+    humidity_mode: storage
+    flood_mode: infrastructure
+    soil_mode: wet
+    companions:
+    - PowerFailure
+    moisture_limits:
+      wheat: 13
+      barley: 13
+      oats: 13
+      maize: 13
+      rice: 13
+      sorghum: 12.5
+      millet: 13
+      sunflower: 9
+      canola: 9
+      soybean: 13
+      chickpea: 14
+      lentil: 14
+      cotton: 10
+    limits:
+      wind_limit_kmh: 80
+      gust_limit_kmh: 92
+    limit_provenance:
+      grain_moisture_pct: WEB_VERIFIED S19 hot-region long-term guidance. Commodity
+        and storage temperature override it.
+      rh_pct: WEB_VERIFIED S19/S20. Water activity below about 0.70 suppresses most
+        fungal growth.
+    compound_rules:
+    - id: R20-C01
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Condensation and high equilibrium relative humidity increase fungal
+        risk.
+    - id: R20-C02
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Warm, humid grain storage accelerates respiration and spoilage.
+    - id: R20-C03
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Water ingress can destroy grain quality.
+    - id: R20-C04
+      hazards:
+      - Heatwave
+      - PowerFailure
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Aeration or drying systems may fail when they are most needed.
+    context_rules:
+    - id: R20-H01
+      when:
+        all:
+        - - grain_floodwater_contact
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Segregate the affected grain and do not mix it back in. Check it under the food-safety rules before you sell it or feed it."
+    - id: R20-H02
+      when:
+        all:
+        - - long_term_storage
+          - ==
+          - true
+        - - grain_moisture_above_critical
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Do not leave this grain in long-term storage. Moisture is at least 2 points above the safe limit for this commodity. Dry it, move it, or sell it now."
+    - id: R20-H02B
+      when:
+        all:
+        - - long_term_storage
+          - ==
+          - true
+        - - grain_moisture_above_limit
+          - ==
+          - true
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Do not put this lot into long-term storage. Grain moisture is above the safe limit. Dry it or move it first."
+    - id: R20-H03
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 70
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Dry the grain or dehumidify the store. Humidity is at or above 70%, which is high enough for mould."
+    - id: R20-H03B
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 65
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Watch the store and dry the grain if moisture rises. Humidity is between 65 and 70%."
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  cold_storage:
+    name: Cold Storage & Refrigeration
+    group: Storage and post-harvest
+    summary: Commodity setpoint, backup power, and water on refrigeration electrics
+      are mandatory configuration.
+    heat:
+      mode: storage
+    humidity_mode: storage
+    flood_mode: infrastructure
+    soil_mode: wet
+    companions:
+    - PowerFailure
+    limits:
+      wind_limit_kmh: 90
+      gust_limit_kmh: 104
+      deviation_caution_c: 2
+      deviation_critical_c: 5
+    limit_provenance:
+      product_temperature_deviation_c: MODEL_DEFAULT. Deviation above 2 C is caution
+        and above 5 C is critical unless the commodity tolerance is stricter.
+    compound_rules:
+    - id: R21-C01
+      hazards:
+      - Heatwave
+      - PowerFailure
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: High ambient temperature accelerates product warming during an outage.
+    - id: R21-C02
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Condensation raises spoilage and icing risk.
+    - id: R21-C03
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Water ingress threatens refrigeration and product.
+    - id: R21-C04
+      hazards:
+      - Heatwave
+      - SolarRadiation
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Building envelope and condenser load increase.
+    context_rules:
+    - id: R21-H01
+      when:
+        all:
+        - - cold_store_power_failed
+          - ==
+          - true
+        - - backup_unavailable
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Restore power or move the product. The cold store has lost power and there is no backup."
+    - id: R21-H02
+      when:
+        all:
+        - - product_temperature_deviation_c
+          - '>'
+          - 5
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Recool or move the product now. Its temperature is more than 5 C off the setpoint. Check whether the lot is still saleable."
+    - id: R21-H02B
+      when:
+        all:
+        - - product_temperature_deviation_c
+          - '>'
+          - 2
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Correct the cold store. Product temperature is more than 2 C off the setpoint."
+    - id: R21-H03
+      when:
+        all:
+        - - refrigeration_electrical_water_contact
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Isolate the refrigeration electrics and do not switch them back on. They are in contact with water. Inspect them first."
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  post_harvest:
+    name: Post-Harvest Processing
+    group: Storage and post-harvest
+    summary: Exposed drying stops in rain. High humidity, dust, and flood contact
+      control processing and drying.
+    heat:
+      mode: storage
+    humidity_mode: storage
+    flood_mode: infrastructure
+    soil_mode: wet
+    limits:
+      wind_limit_kmh: 70
+      gust_limit_kmh: 80
+    limit_provenance:
+      drying: WEB_VERIFIED S19. Commodity moisture target governs storage. Dryer psychrometrics
+        override the ambient RH screen.
+      dust: WEB_VERIFIED S21.
+    compound_rules:
+    - id: R22-C01
+      hazards:
+      - HeavyRainfall
+      - Humidity
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Wet air and rainfall prevent drying and increase spoilage.
+    - id: R22-C02
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Condensation compromises drying and storage.
+    - id: R22-C03
+      hazards:
+      - ExtremeWind
+      - DustStorm
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Contamination and material loss.
+    - id: R22-C04
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Warm humid conditions accelerate deterioration.
+    context_rules:
+    - id: R22-H01
+      when:
+        all:
+        - - exposed_drying_or_harvest_product
+          - ==
+          - true
+        - - active_rain
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Cover the drying crop or harvested product, or move it under shelter. Rain is on it."
+    - id: R22-H02
+      when:
+        all:
+        - - processed_food_or_feed_floodwater_contact
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Hold the affected food or feed lot. Do not blend it back into sound product until it has been checked."
+    - id: R22-H03
+      when:
+        all:
+        - - exposed_drying_or_harvest_product
+          - ==
+          - true
+        - - rh_pct
+          - '>='
+          - 85
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Stop open-air drying and cover the product. Humidity is at or above 85%, so it will not dry and can spoil."
+    - id: R22-H03B
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 70
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: Restrict natural drying and open storage at or above 70% RH.
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}
+  greenhouse:
+    name: Greenhouse & Protected Cultivation Systems
+    group: Protected agriculture
+    summary: Open ventilation near 28 C. Structural wind is the verified design action,
+      not a universal speed. Crop setpoints override the heat screen.
+    heat:
+      mode: greenhouse
+      t_on: 28
+      t_crit: 35
+    humidity_mode: disease
+    flood_mode: infrastructure
+    soil_mode: both
+    limits:
+      wind_limit_kmh: 100
+      gust_limit_kmh: 115
+      raw_fraction: 0.5
+    limit_provenance:
+      greenhouse_temp_c: WEB_VERIFIED S26/S30. Increase ventilation around 28 C and
+        treat 30 C as a high heat concern unless the crop setpoint is lower.
+      wind_limit_kmh: WEB_VERIFIED S27. EN 13031 design wind is mandatory configuration.
+        The 100 km/h value is only a screen.
+    compound_rules:
+    - id: R23-C01
+      hazards:
+      - Heatwave
+      - SolarRadiation
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Solar gain can rapidly raise internal temperature.
+    - id: R23-C02
+      hazards:
+      - Heatwave
+      - Humidity
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: High temperature and humidity increase crop disease and physiological
+        stress.
+    - id: R23-C03
+      hazards:
+      - Humidity
+      - DewPoint
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Condensation and leaf wetness increase disease risk.
+    - id: R23-C04
+      hazards:
+      - ExtremeWind
+      - WindGust
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Structural and cladding loading.
+    - id: R23-C05
+      hazards:
+      - HeavyRainfall
+      - Flooding
+      interaction: critical
+      min_hazard_severity: 25
+      mechanism: Water ingress threatens roots, controls, and access.
+    - id: R23-C06
+      hazards:
+      - Drought
+      - SoilMoistureDry
+      interaction: strong
+      min_hazard_severity: 25
+      mechanism: Protected crops remain irrigation dependent during drought.
+      dedupe_groups:
+      - *id001
+    context_rules:
+    - id: R23-H01
+      when:
+        all:
+        - - greenhouse_temp_c
+          - '>='
+          - 30
+        - - cooling_ventilation_unavailable
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: "Start emergency cooling or open every vent. The greenhouse is at or above 30 C and the cooling or ventilation is not available."
+    - id: R23-H01B
+      when:
+        all:
+        - - greenhouse_temp_c
+          - '>='
+          - 30
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Increase cooling now. The greenhouse is at or above 30 C."
+    - id: R23-H01C
+      when:
+        all:
+        - - greenhouse_temp_c
+          - '>='
+          - 28
+      decision: CAUTION/PREPARE
+      hard_stop: false
+      action: "Open or increase ventilation. The greenhouse is around 28 C, where heat starts to build."
+    - id: R23-H02
+      when:
+        all:
+        - - design_wind_exceeded
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Critical structural alert: forecast wind has reached the verified greenhouse
+        design wind.'
+    - id: R23-H03
+      when:
+        all:
+        - - greenhouse_electrical_water_contact
+          - ==
+          - true
+      decision: CRITICAL/EMERGENCY
+      hard_stop: true
+      action: 'Critical: isolate greenhouse electrics that are in contact with water
+        before re-entry.'
+    - id: R23-H04
+      when:
+        all:
+        - - rh_pct
+          - '>='
+          - 90
+      decision: MITIGATE/RESTRICT
+      hard_stop: false
+      action: "Ventilate and watch for disease. Humidity is at or above 90%, so condensation and leaf disease are likely."
+    companions: []
+    hard_limit_rules: []
+    crops: []
+    wind_limits_by_crop: {}

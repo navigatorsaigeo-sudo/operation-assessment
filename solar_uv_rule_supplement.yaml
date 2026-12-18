@@ -1,0 +1,241 @@
+# Solar and UV decision rules for the agriculture climate hazard engine.
+#
+# This file is loaded automatically by decision_engine.apply_rule_supplement().
+# Rule ids that already exist on a component are skipped, so loading twice is safe.
+# The engine looks next to decision_engine.py first, then in ../agridecision/.
+#
+# New inputs (wired in the hazard dashboard and _derive()):
+#    animals_have_shade — checkbox on livestock
+#    fruit_surface_temp_c — number on fruit (°C), apple peel screens only
+#
+# Do not copy an apple peel temperature onto mango, citrus, peach, or date.
+# Do not copy the tomato sunscald screen onto potato, onion, chili, or leafy vegetables.
+# Pepper and cucumber sunburn temperatures are not included because those crops
+# are not in this catalogue.
+# The WHO UV index protects people. It is not a crop-kill threshold.
+# A critical rule sets the component score to 100, so UV alone is never critical.
+
+schema: agriculture-solar-uv-rules-v1
+
+new_inputs:
+  - key: animals_have_shade
+    type: boolean
+    components: [livestock]
+    meaning: Checked when animals can use shade. An unchecked or missing value means shade is not confirmed.
+  - key: fruit_surface_temp_c
+    type: number
+    unit: celsius
+    components: [fruit]
+    meaning: Measured apple peel temperature. Used only when the crop is apple.
+
+intentionally_not_added:
+  - id: pepper-cucumber-sunburn
+    reason: Rabinowitch air-temperature screens are about 38-40 C for cucumber and 40.5-42.5 C for pepper, and only when light is present. Those crops are not in this catalogue, and the screens are not transferred to chili.
+  - id: who-uv-critical-hard-stop
+    reason: UV index 11 is extreme for unprotected people, but a hard stop would set every outdoor component to 100 and hide the crop score. Very high UV restricts outdoor work instead.
+  - id: daily-solar-as-apple-necrosis
+    reason: Schrader necrosis is a peel temperature of 52 C for about 10 minutes, not a daily megajoule total.
+
+sources:
+  - id: WHO-UV
+    title: Protecting workers from ultraviolet radiation
+    url: https://cdn.who.int/media/docs/default-source/radiation/protecting-workers-from-ultraviolet-radiation.pdf
+    use: Protection starts at UV index 3. Categories are moderate 3-5, high 6-7, very high 8-10, extreme 11 and above.
+  - id: SAFE-WORK-AU
+    title: Guide on exposure to solar ultraviolet radiation
+    url: https://www.safeworkaustralia.gov.au/system/files/documents/1702/guide-exposure-solar-ultraviolet-radiation.pdf
+    use: Same WHO categories. Outdoor workers need protection at UV index 3 or above.
+  - id: SCHRADER-2003
+    title: Environmental stresses that cause sunburn of apple
+    url: https://doi.org/10.17660/actahortic.2003.618.47
+    use: Browning at a peel temperature of 46-49 C for about an hour in sunlight. Necrosis at 52 C. Peel stayed at or below 45 C when air maximum was below 30 C, and almost always passed 45 C when air maximum passed 35 C. Between 30 and 35 C, radiation, wind, and humidity decide it. UV-B blocking usually prevented browning.
+  - id: RABINOWITCH
+    title: Sunburn requires heat and light together
+    url: https://doi.org/10.17660/actahortic.2003.618.47
+    use: Cited by Schrader. Tomato sunscald does not develop from heat in the dark. Applied here only to tomato fruit, together with the project's existing 32 C and 35 C tomato screens.
+  - id: FAO-GREENHOUSE
+    title: Good Agricultural Practices for greenhouse vegetable crops
+    url: https://www.fao.org/4/i3284e/i3284e.pdf
+    use: Warm greenhouse vegetables need about 8.5 MJ/m2/day of global radiation. This is a low-light suitability screen, not a high-radiation hazard.
+  - id: GAUGHAN-2008
+    title: A new heat load index for feedlot cattle
+    url: https://doi.org/10.2527/jas.2007-0305
+    use: Temperature-humidity index omits sunlight and wind. Shade raises the heat load cattle can tolerate. Used here with the project's existing THI 72 and THI 78 dairy screens.
+
+context_rule_groups:
+  - source: WHO-UV
+    components:
+      - cool_cereals
+      - warm_cereals
+      - high_water
+      - vegetables
+      - pulses
+      - fiber
+      - fruit
+      - irrigation
+      - water_sources
+      - drainage
+      - soil
+      - livestock
+      - machinery
+      - farm_roads
+      - post_harvest
+    rules:
+      - id: UV-W01
+        when:
+          all:
+            - [uv_index, ">=", 8]
+        decision: MITIGATE/RESTRICT
+        hard_stop: false
+        action: Keep people out of the midday sun. The UV index is 8 or above. Use a hat, covering clothes, and shade, and move outdoor work away from midday.
+      - id: UV-W02
+        when:
+          all:
+            - [uv_index, ">=", 6]
+        decision: CAUTION/PREPARE
+        hard_stop: false
+        action: Limit midday outdoor work. The UV index is 6 or above. Use sun protection.
+      - id: UV-W03
+        when:
+          all:
+            - [uv_index, ">=", 3]
+        decision: MONITOR
+        hard_stop: false
+        action: Use sun protection for anyone working outside. The UV index is 3 or above.
+
+  - source: SCHRADER-2003
+    components: [fruit]
+    rules:
+      - id: R07-H04
+        when:
+          all:
+            - [crop, "==", apple]
+            - [phase, in, [fruit_set, fruit_development, fruit_maturation]]
+            - [tmax_c, ">=", 35]
+            - [uv_index, ">=", 8]
+        decision: CRITICAL/EMERGENCY
+        hard_stop: true
+        action: "Shade or cool the apple fruit now. The air is at or above 35 C with very high UV, so sun-exposed peel can pass 45 C and burn."
+      - id: R07-H04B
+        when:
+          all:
+            - [crop, "==", apple]
+            - [phase, in, [fruit_set, fruit_development, fruit_maturation]]
+            - [tmax_c, ">=", 30]
+            - [uv_index, ">=", 6]
+            - [wind_speed_kmh, "<=", 10]
+        decision: CAUTION/PREPARE
+        hard_stop: false
+        action: "Prepare shade or evaporative cooling for the apples. The air is at or above 30 C, UV is high, and the wind is too light to cool the peel."
+      - id: R07-H04C
+        when:
+          all:
+            - [crop, "==", apple]
+            - [phase, in, [fruit_set, fruit_development, fruit_maturation]]
+            - [tmax_c, ">=", 30]
+            - [solar_mj_m2_day, ">=", 22]
+            - [wind_speed_kmh, "<=", 10]
+        decision: CAUTION/PREPARE
+        hard_stop: false
+        action: "Prepare shade for the apples. The air is at or above 30 C, solar radiation is at or above 22 MJ/m2, and the wind is light."
+      - id: R07-H05
+        when:
+          all:
+            - [crop, "==", apple]
+            - [fruit_surface_temp_c, ">=", 52]
+        decision: CRITICAL/EMERGENCY
+        hard_stop: true
+        action: "Treat sun-exposed apple peel as damaged. A measured peel temperature of 52 C or higher causes sunburn necrosis within about 10 minutes. Confirm how long the fruit stayed that hot, and keep burned fruit out of the sound lot."
+      - id: R07-H05B
+        when:
+          all:
+            - [crop, "==", apple]
+            - [fruit_surface_temp_c, ">=", 46]
+        decision: MITIGATE/RESTRICT
+        hard_stop: false
+        action: "Check apple peel for browning. A peel temperature of 46 C or higher can brown fruit after about an hour in full sun. The exact point between 46 and 49 C depends on the cultivar."
+
+  - source: RABINOWITCH
+    components: [vegetables]
+    rules:
+      - id: R04-H05
+        when:
+          all:
+            - [crop, "==", tomato]
+            - [phase, "==", tuber_bulb_fruit_development]
+            - [tmax_c, ">=", 35]
+            - [uv_index, ">=", 6]
+        decision: CRITICAL/EMERGENCY
+        hard_stop: true
+        action: "Shade or cover exposed tomato fruit now. The air is at or above 35 C and UV is high, so fruit in the sun can scald."
+      - id: R04-H05B
+        when:
+          all:
+            - [crop, "==", tomato]
+            - [phase, "==", tuber_bulb_fruit_development]
+            - [tmax_c, ">=", 32]
+            - [uv_index, ">=", 8]
+        decision: MITIGATE/RESTRICT
+        hard_stop: false
+        action: "Shade exposed tomato fruit. The air is at or above 32 C and the UV index is very high."
+
+  - source: FAO-GREENHOUSE
+    components: [greenhouse]
+    rules:
+      - id: R23-H05
+        when:
+          all:
+            - [solar_mj_m2_day, "<", 8.5]
+        decision: CAUTION/PREPARE
+        hard_stop: false
+        action: "Expect slow growth from low light. Solar radiation is below 8.5 MJ/m2, which is too little for warm greenhouse vegetables. This is a low-light warning, not sunburn."
+      - id: R23-H06
+        when:
+          all:
+            - [greenhouse_temp_c, ">=", 28]
+            - [solar_mj_m2_day, ">=", 22]
+        decision: MITIGATE/RESTRICT
+        hard_stop: false
+        action: Restrict and shade as well as ventilate. Greenhouse temperature is at the 28 C ventilation trigger and daily solar is at or above 22 MJ/m2, so solar gain will raise the internal temperature.
+      - id: R23-H06B
+        when:
+          all:
+            - [greenhouse_temp_c, ">=", 28]
+            - [uv_index, ">=", 8]
+        decision: MITIGATE/RESTRICT
+        hard_stop: false
+        action: Restrict and shade as well as ventilate. Greenhouse temperature is at the 28 C trigger and the outside UV index is very high.
+
+  - source: GAUGHAN-2008
+    components: [livestock]
+    rules:
+      - id: R12-H05
+        when:
+          all:
+            - [thi, ">=", 72]
+            - [uv_index, ">=", 8]
+            - [animals_have_shade, "!=", true]
+        decision: MITIGATE/RESTRICT
+        hard_stop: false
+        action: "Move the animals into shade. The temperature-humidity index is 72 or above and the UV index is very high. The index does not include sun, so unshaded animals are hotter than the number shows."
+      - id: R12-H06
+        when:
+          all:
+            - [thi, ">=", 78]
+            - [uv_index, ">=", 8]
+            - [animals_have_shade, "!=", true]
+        decision: CRITICAL/EMERGENCY
+        hard_stop: true
+        action: "Move the animals to shade now and confirm water and cooling. The temperature-humidity index is 78 or above, the UV index is very high, and shade is not confirmed."
+
+  - source: WHO-UV
+    components: [post_harvest]
+    rules:
+      - id: R22-H04
+        when:
+          all:
+            - [exposed_drying_or_harvest_product, "==", true]
+            - [uv_index, ">=", 8]
+        decision: MITIGATE/RESTRICT
+        hard_stop: false
+        action: Restrict open drying. The UV index is very high and product is exposed. Cover the lot or move it under cover. This also protects the people handling it.
