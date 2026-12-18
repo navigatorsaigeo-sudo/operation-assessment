@@ -72,11 +72,11 @@ Copy `.env.example` to `.env` and fill these keys. The app loads `.env` automati
 | Variable | Purpose |
 |---|---|
 | `OPEN_METEO_API_KEY` | Open-Meteo API key (optional for light public use; required for commercial volume) |
-| `GEE_SERVICE_ACCOUNT_FILE` | Path to your Earth Engine service-account JSON file (recommended) |
-| `GEE_SERVICE_ACCOUNT_JSON` | Full service-account JSON text (alternative to the file) |
+| `GEE_SERVICE_ACCOUNT_JSON` | Full Earth Engine service-account JSON on one line (recommended) |
+| `GEE_SERVICE_ACCOUNT_FILE` | Path to a local JSON key file (optional fallback) |
 | `GEE_SYNC_DROUGHT` | Set `1` to force synchronous SPI/SPEI inside `/api/fetch` (Vercel does this automatically) |
 
-Place the Earth Engine JSON next to the project (for example `gee-service-account.json`) and point `GEE_SERVICE_ACCOUNT_FILE` at it. Do not put real keys in the zip, git, or source files. An optional legacy `fetch_config.json` still works as a fallback, but `.env` is preferred.
+Paste the Earth Engine service-account JSON into `GEE_SERVICE_ACCOUNT_JSON` in `.env`. Do not put real keys in the zip, git, or source files. An optional legacy `fetch_config.json` still works as a fallback, but `.env` is preferred.
 
 `vercel.json` bundles `rules.yaml`, `component_overrides.yaml`, `catalogue_susceptibility.json`, `irrigation_crops.yaml`, `solar_uv_rule_supplement.yaml`, and `dashboard/**`. Set the same variables as host environment secrets on Vercel.
 
